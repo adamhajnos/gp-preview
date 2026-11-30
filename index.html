@@ -251,8 +251,15 @@ a{color:inherit}
 .foot{padding:22px 18px;gap:6px;flex-direction:column;align-items:flex-start}
 }
 /* hero: wide screens get more room; tablet keeps the desktop arrangement */
-@container (min-width:1300px){.herowrap{aspect-ratio:1440/1430}.g-gerry{top:5%;height:48%}.g-stamp{left:14%;top:19%}}
-@container (max-width:680px){.herowrap{aspect-ratio:1440/1400}.g-logo{width:40%;top:1.6%}.g-gerry{top:5.5%;height:52%}.g-stamp{left:11%;top:19.5%}.g-stamp img{width:20cqw}.g-stamp .scrap{padding:1.1cqw 1.6cqw}}
+/* hero: one composition that always fits the viewport, Gerry full body */
+.herowrap{--hh:clamp(340px,min(97cqw,100svh),1700px);aspect-ratio:auto;height:var(--hh)}
+.stage{aspect-ratio:auto;height:100%;--lw:min(40cqw,calc(var(--hh)*0.58))}
+.g-room{top:0;height:100%;object-position:50% 33%}
+.g-gerry{top:5%;height:76%}
+.g-logo{width:var(--lw);top:1.6%;left:2%}
+.g-stamp{left:calc(var(--lw)*0.2);top:calc(1.6% + var(--lw)*0.56)}
+.g-stamp img{width:calc(var(--lw)*0.5)}
+.g-stamp .scrap{padding:clamp(4px,0.8cqw,12px) clamp(6px,1.2cqw,18px)}
 </style>
 </helmet>
 <div class="page">
