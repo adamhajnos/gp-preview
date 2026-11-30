@@ -120,15 +120,7 @@ textarea{min-height:96px;resize:vertical}
   <div class="field"><label class="l" for="logo">Logo files, if you have any</label><input type="url" id="logo" name="logo" placeholder="https://"></div>
 
   <h2>Logistics</h2>
-  <fieldset><legend>Which web address do you like best?</legend>
-    <label class="row"><input type="radio" name="domain" value="gerrypotoka.com"> gerrypotoka.com</label>
-    <label class="row"><input type="radio" name="domain" value="gerrypotokacomedy.com"> gerrypotokacomedy.com</label>
-    <label class="row"><input type="radio" name="domain" value="comedybygp.com"> comedybygp.com</label>
-    <label class="row"><input type="radio" name="domain" value="gpotokacomedy.com"> gpotokacomedy.com</label>
-    <label class="row"><input type="radio" name="domain" value="gerrypotokalive.com"> gerrypotokalive.com</label>
-    <label class="row"><input type="radio" name="domain" value="Something else"> Something else (tell me below)</label>
-  </fieldset>
-  <div class="field"><label class="l" for="email">Email for the contact form</label><input type="email" id="email" name="email" placeholder="you@example.com"></div>
+    <div class="field"><label class="l" for="email">Email for the contact form</label><input type="email" id="email" name="email" placeholder="you@example.com"></div>
   <div class="field"><label class="l" for="social">Social links</label><div class="hint">Instagram, TikTok, YouTube, X, whatever you use.</div><textarea id="social" name="social"></textarea></div>
   <div class="field"><label class="l" for="tix">Eventbrite or ticket link</label><input type="url" id="tix" name="tix" placeholder="https://"></div>
   <fieldset><legend>Booking info</legend>
@@ -306,7 +298,7 @@ $('#f').addEventListener('submit',e=>{
   const radio=n=>{const x=val(n).find(x=>x.checked);return x?x.value:''};
   const fields=[
    ['Proof checked',checked('proof')],['Proof detail',one('proofdetail')],['Photos',one('photos')],['Best clip',one('clip')],['Bio',one('bio')],['Logo',one('logo')],
-   ['Domain',radio('domain')],['Contact email',one('email')],['Social',one('social')],['Ticket link',one('tix')],['Booking',checked('book')],['Set lengths',one('sets')],['Rates',one('rates')],
+   ['Contact email',one('email')],['Social',one('social')],['Ticket link',one('tix')],['Booking',checked('book')],['Set lengths',one('sets')],['Rates',one('rates')],
    ['Visitors',checked('who')],['Someone sees my site and',one('goal')],['Anything else',one('anything')]
   ];
   fields.forEach(([k,v])=>{rows.push({type:'form',round:'',pair:'',a:k,b:'',pick:'',detail:v});sum.push(k+': '+(v||'(blank)'))});
