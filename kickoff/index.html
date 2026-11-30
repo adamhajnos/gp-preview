@@ -44,99 +44,10 @@ textarea{min-height:96px;resize:vertical}
 .field label.l{display:block;font-weight:700;margin-bottom:4px}
 .hint{font-size:15px;color:#5b5555;margin:2px 0 6px}
 .err{color:#b00020;font-weight:700;margin-top:8px;min-height:1.2em}
-/* ---------- flyers ---------- */
-.fl{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;container-type:inline-size;border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.15),0 10px 28px rgba(0,0,0,.14);isolation:isolate}
-.fl *{box-sizing:border-box}
-.fl .slot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:50}
-.fl .ph{position:absolute;object-fit:contain;object-position:bottom}
-.fl .t{position:absolute;margin:0;line-height:.92;text-transform:uppercase}
-.fl .info{position:absolute;margin:0;line-height:1.25}
-/* 1 bold condensed flat color */
-.s1{background:#FFD400}
-.s1 .nm{font-family:'Anton';font-size:25cqw;color:#141414;left:5cqw;top:4cqw;line-height:.88}
-.s1 .ph{right:-2cqw;bottom:0;height:68%;filter:drop-shadow(1.2cqw 1.2cqw 0 #141414)}
-.s1 .info{left:5cqw;bottom:5cqw;font-family:'Bebas Neue';font-size:6.4cqw;color:#141414;background:#fff;padding:2cqw 3cqw;border:.7cqw solid #141414;box-shadow:1.2cqw 1.2cqw 0 #141414}
-/* 2 duotone */
-.s2{background:#ff3d81}
-.s2 .ph{left:6cqw;bottom:0;height:92%;filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply;opacity:.95}
-.s2:after{content:"";position:absolute;inset:0;background:#2b2bff;mix-blend-mode:screen;opacity:.55;z-index:0;pointer-events:none}
-.s2 .nm{font-family:'Archivo Black';font-size:15cqw;color:#fff;right:4cqw;top:5cqw;text-align:right;z-index:3;line-height:.9}
-.s2 .info{right:4cqw;bottom:5cqw;text-align:right;font-family:'Archivo Black';font-size:5cqw;color:#fff;z-index:3}
-/* 3 retro neon */
-.s3{background:linear-gradient(#1a0536,#5b1a7a 55%,#ff5c8a 56%,#ffb36b)}
-.s3 .sun{position:absolute;left:50%;top:33%;width:62cqw;height:62cqw;margin-left:-31cqw;border-radius:50%;background:linear-gradient(#fff36b,#ff4fa0);z-index:0;clip-path:polygon(0 0,100% 0,100% 58%,0 58%,0 62%,100% 62%,100% 70%,0 70%,0 74%,100% 74%,100% 83%,0 83%,0 88%,100% 88%,100% 100%,0 100%)}
-.s3 .ph{left:50%;margin-left:-22cqw;bottom:0;height:76%;z-index:2}
-.s3 .nm{font-family:'Monoton';font-size:10.5cqw;color:#7ff9ff;text-shadow:0 0 2cqw #0ff,0 0 5cqw #08f;left:0;right:0;text-align:center;top:5cqw;z-index:3;line-height:1}
-.s3 .info{left:0;right:0;text-align:center;bottom:0;padding:2cqw 0 3cqw;background:linear-gradient(transparent,#2a0a3acc);font-family:'Righteous';font-size:4.8cqw;color:#fff;text-shadow:0 0 1.5cqw #f0f;z-index:3}
-/* 4 doodle marker */
-.s4{background:#F6EEDC;background-image:radial-gradient(#e6dbc0 1px,transparent 1.4px);background-size:3.2cqw 3.2cqw}
-.s4 .ph{right:3cqw;bottom:0;height:76%;transform:rotate(3deg)}
-.s4 .nm{font-family:'Permanent Marker';font-size:15.5cqw;color:#141414;left:5cqw;top:5cqw;line-height:.95;transform:rotate(-4deg)}
-.s4 .nm span{background:#B8F13B;padding:0 1.5cqw}
-.s4 .bub{position:absolute;left:5cqw;top:40cqw;background:#fff;border:.6cqw solid #141414;border-radius:5cqw;padding:2.2cqw 3.2cqw;font-family:'Caveat';font-weight:700;font-size:7cqw;line-height:1;transform:rotate(-3deg);max-width:44cqw}
-.s4 .bub:after{content:"";position:absolute;right:-3cqw;bottom:3cqw;border:2.2cqw solid transparent;border-left-color:#141414}
-.s4 .star{position:absolute;font-size:9cqw;left:6cqw;bottom:20cqw;transform:rotate(-12deg)}
-.s4 .info{left:5cqw;bottom:5cqw;font-family:'Caveat';font-weight:700;font-size:6.6cqw;line-height:1.1;transform:rotate(-2deg)}
-/* 5 paper tile collage */
-.s5{background:#f2efe9;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,1fr);gap:1.2cqw;padding:2.5cqw}
-.s5 .tile{border-radius:1cqw;overflow:hidden;position:relative}
-.s5 .a{grid-column:1/3;grid-row:1/3;background:#ff6b3d}
-.s5 .b{grid-column:3/5;grid-row:1/2;background:#1e5eff}
-.s5 .c{grid-column:3/5;grid-row:2/4;background:#ffd1e8}
-.s5 .d{grid-column:1/3;grid-row:3/5;background:#141414}
-.s5 .e{grid-column:3/4;grid-row:4/6;background:#B8F13B}
-.s5 .f{grid-column:4/5;grid-row:4/6;background:#fff}
-.s5 .g{grid-column:1/3;grid-row:5/6;background:#ffd400}
-.s5 .tile p{margin:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Anton';text-transform:uppercase;line-height:.95}
-.s5 .a p{font-size:12cqw;color:#fff}.s5 .b p{font-size:6cqw;color:#fff;font-family:'Bebas Neue'}
-.s5 .d img{position:absolute;left:50%;bottom:-6%;height:112%;transform:translateX(-50%)}
-.s5 .c img{position:absolute;right:-4%;bottom:-8%;height:125%;filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply}
-.s5 .e p,.s5 .f p,.s5 .g p{font-size:5cqw;font-family:'Bebas Neue';color:#141414}
-/* 6 dark moody */
-.s6{background:radial-gradient(ellipse at 50% 30%,#3a3a3a 0,#0b0b0b 60%)}
-.s6 .ph{left:50%;margin-left:-26cqw;bottom:0;height:84%;filter:brightness(.8) contrast(1.15) grayscale(.2)}
-.s6:before{content:"";position:absolute;left:50%;top:0;width:90cqw;height:90cqw;margin-left:-45cqw;background:conic-gradient(from 160deg at 50% 0,transparent 0,rgba(255,255,255,.12) 20deg,transparent 40deg);z-index:1}
-.s6 .nm{font-family:'Playfair Display';font-weight:900;font-size:9.5cqw;color:#f3eee3;left:0;right:0;text-align:center;top:5cqw;letter-spacing:.18em;z-index:3}
-.s6 .info{left:0;right:0;text-align:center;bottom:4cqw;font-family:'DM Sans';font-size:3.2cqw;letter-spacing:.16em;color:#c9c3b6;text-transform:uppercase;z-index:3;background:linear-gradient(transparent,#0b0b0bcc);padding-top:6cqw}
-/* 7 vintage letterpress */
-.s7{background:#efe3c8;border:2.4cqw solid #efe3c8;outline:.7cqw solid #7a1d1d;outline-offset:-3.4cqw}
-.s7 .ph{left:50%;margin-left:-17cqw;bottom:2cqw;height:56%;filter:sepia(.7) contrast(1.05)}
-.s7 .t1{font-family:'Special Elite';font-size:4.6cqw;color:#7a1d1d;left:0;right:0;text-align:center;top:6cqw;letter-spacing:.3em}
-.s7 .nm{font-family:'Abril Fatface';font-size:14.5cqw;color:#7a1d1d;left:0;right:0;text-align:center;top:12cqw;line-height:.95;text-transform:none}
-.s7 .info{left:0;right:0;text-align:center;bottom:5cqw;font-family:'Special Elite';font-size:4.6cqw;color:#1c2a4a;background:#efe3c8;padding:1cqw 0}
-/* 8 pop-art halftone */
-.s8{background:#ffe14d;background-image:radial-gradient(#ff4d6d 28%,transparent 30%);background-size:3cqw 3cqw}
-.s8 .burst{position:absolute;left:-8cqw;top:6cqw;width:78cqw;height:50cqw;background:#fff;border:.8cqw solid #141414;clip-path:polygon(50% 0,60% 18%,82% 6%,78% 30%,100% 38%,80% 52%,96% 74%,70% 70%,64% 100%,50% 80%,34% 98%,30% 70%,4% 76%,20% 52%,0 36%,22% 30%,18% 6%,40% 18%);z-index:1}
-.s8 .nm{font-family:'Bungee';font-size:10.8cqw;color:#141414;left:3cqw;top:17cqw;z-index:3;transform:rotate(-6deg);line-height:.95}
-.s8 .ph{right:-1cqw;bottom:0;height:74%;z-index:2;filter:drop-shadow(.8cqw .8cqw 0 #141414)}
-.s8 .info{left:4cqw;bottom:4cqw;font-family:'Bungee';font-size:5cqw;color:#141414;background:#fff;border:.7cqw solid #141414;padding:1.6cqw 2.4cqw;z-index:3}
-/* 9 swiss minimal */
-.s9{background:#f4f4f1}
-.s9 .dot{position:absolute;left:46cqw;top:12cqw;width:66cqw;height:66cqw;border-radius:50%;background:#e63312}
-.s9 .ph{left:41cqw;bottom:0;height:80%;filter:grayscale(1) contrast(1.15)}
-.s9 .nm{font-family:'DM Sans';font-weight:700;font-size:9cqw;color:#141414;left:6cqw;top:6cqw;line-height:1;text-transform:none;letter-spacing:-.03em;z-index:3}
-.s9 .info{left:6cqw;bottom:6cqw;font-family:'DM Sans';font-weight:500;font-size:3.8cqw;color:#141414;z-index:3}
-.s9 .rule{position:absolute;left:6cqw;right:6cqw;bottom:21cqw;height:.5cqw;background:#141414;z-index:3}
-/* 10 illustrated cartoon */
-.s10{background:#7fd0ff}
-.s10 .cl{position:absolute;background:#fff;border-radius:99cqw;box-shadow:inset 0 -1.6cqw 0 #d7ecfa}
-.s10 .ph{left:50%;margin-left:-23cqw;bottom:9cqw;height:68%;filter:saturate(1.4) contrast(1.1);z-index:2}
-.s10 .gr{position:absolute;left:-10%;right:-10%;bottom:-12cqw;height:34cqw;background:#58c26a;border-radius:50%;z-index:1;border-top:1cqw solid #2a8f40}
-.s10 .nm{font-family:'Fredoka';font-weight:700;font-size:13cqw;color:#fff;-webkit-text-stroke:.9cqw #141414;paint-order:stroke fill;left:0;right:0;text-align:center;top:5cqw;z-index:3;text-transform:none;line-height:.95}
-.s10 .info{left:0;right:0;bottom:3.5cqw;text-align:center;font-family:'Fredoka';font-weight:700;font-size:5.2cqw;color:#fff;-webkit-text-stroke:.5cqw #141414;paint-order:stroke fill;z-index:3}
-/* 11 xerox punk */
-.s11{background:#e9e9e4}
-.s11 .ph{left:50%;margin-left:-27cqw;bottom:0;height:86%;filter:contrast(1.3) grayscale(1)}
-.s11 .nm{z-index:6;font-family:'Special Elite';font-weight:700;font-size:15cqw;color:#141414;left:4cqw;top:3cqw;z-index:3;background:#fff;padding:1cqw 2cqw;transform:rotate(-2deg);line-height:1;text-transform:uppercase}
-.s11 .tape{position:absolute;width:24cqw;height:7cqw;background:rgba(240,220,120,.8);z-index:4}
-.s11 .info{right:3cqw;bottom:6cqw;font-family:'Special Elite';font-size:5cqw;background:#141414;color:#fff;padding:1.5cqw 2.5cqw;transform:rotate(2deg);z-index:3;text-align:right}
-.s11:after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px);z-index:5;pointer-events:none}
-/* 12 soft modern */
-.s12{background:radial-gradient(circle at 20% 20%,#ffd3e8,transparent 50%),radial-gradient(circle at 85% 30%,#c6d8ff,transparent 55%),radial-gradient(circle at 50% 90%,#ffe9c2,transparent 55%),#fbf4ff}
-.s12 .ph{right:3cqw;bottom:0;height:80%;filter:drop-shadow(0 2cqw 3cqw rgba(60,40,120,.25))}
-.s12 .nm{font-family:'DM Sans';font-weight:700;font-size:13cqw;color:#2a2347;left:6cqw;top:7cqw;text-transform:none;letter-spacing:-.04em;line-height:.95}
-.s12 .glass{position:absolute;left:5cqw;bottom:5cqw;background:rgba(255,255,255,.65);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);border-radius:4cqw;padding:3cqw 4cqw;font-size:4.4cqw;color:#2a2347;z-index:3;box-shadow:0 2cqw 4cqw rgba(60,40,120,.12)}
-.s12 .glass b{display:block;font-size:5.4cqw}
+.poster{position:relative;aspect-ratio:4/5;width:100%;background:#e9e4e4;border-radius:12px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.15),0 10px 28px rgba(0,0,0,.14)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.finals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+@media(max-width:620px){.finals{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -146,7 +57,7 @@ textarea{min-height:96px;resize:vertical}
 <section class="screen on" id="s-intro">
   <p class="tag">Gerry Potoka · website kickoff</p>
   <h1>Let's lock in<br>your site</h1>
-  <p style="font-size:20px;max-width:34em">Two parts, about 10 minutes. First a quick pick-one game with posters. Then a short list of the things I need to build the site.</p>
+  <p style="font-size:20px;max-width:34em">Two parts, about 10 minutes. First a quick pick-one game with posters. You'll see two at a time. Then a short list of the things I need to build the site.</p>
   <p class="muted">There are no wrong answers. Go with your gut. Your answers save as you go.</p>
   <p><strong>Please finish by Thursday, Dec 3.</strong></p>
   <button class="btn lime" id="start">Start</button>
@@ -156,16 +67,16 @@ textarea{min-height:96px;resize:vertical}
 <section class="screen" id="s-bracket">
   <p class="tag" id="roundtag"></p>
   <div class="bar"><i id="bar"></i></div>
-  <h2 id="q">Which would you pick for your show?</h2>
+  <h2 id="q">Which one is more you?</h2>
   <div class="pair" id="pair"></div>
   <button class="btn ghost neither" id="neither">Neither</button>
 </section>
 
 <!-- WHY -->
 <section class="screen" id="s-why">
-  <p class="tag">Nice. Here are your three.</p>
+  <p class="tag">Nice. Here are your last four.</p>
   <h2>Your finalists</h2>
-  <div class="pair" id="finals" style="grid-template-columns:repeat(3,1fr)"></div>
+  <div class="finals" id="finals"></div>
   <div class="field">
     <label class="l" for="why">What made you pick these? (optional)</label>
     <textarea id="why" placeholder="A word or two is plenty."></textarea>
@@ -249,46 +160,28 @@ const SESSION=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.ran
 const $=s=>document.querySelector(s);
 function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
 function send(rows,final,summary){
-  try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TOKEN,session:SESSION,rows:rows,final:!!final,summary:summary||''})})}catch(e){}
+  try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TOKEN,session:SESSION,rows:rows,final:!!final,summary:summary||''})}).catch(function(){})}catch(e){}
 }
-/* ---- flyer content (identical on every flyer) ---- */
-const SHOW={name:'Gerry Potoka',line1:'LIVE IN CONCERT',date:'Fri Dec 12 · 8 PM',venue:'The Comedy Room',city:'Raleigh, NC',tix:'Tickets: gerrypotoka.com'};
-const G='gerry.webp',GBW='gerry-bw.png';
-const info=`${SHOW.date}<br>${SHOW.venue} · ${SHOW.city}`;
-const FL=[
- n=>`<div class="fl s1"><p class="t nm">Gerry<br>Potoka</p><img class="ph" src="${G}" alt=""><p class="info">${info}</p>`,
- n=>`<div class="fl s2"><img class="ph" src="${G}" alt=""><p class="t nm">Gerry<br>Potoka</p><p class="info">${info}</p>`,
- n=>`<div class="fl s3"><div class="sun"></div><p class="t nm">Gerry Potoka</p><img class="ph" src="${G}" alt=""><p class="info">${info}</p>`,
- n=>`<div class="fl s4"><p class="t nm"><span>Gerry</span><br>Potoka</p><div class="bub">${SHOW.date}!</div><div class="star">★</div><img class="ph" src="${G}" alt=""><p class="info">${SHOW.venue}<br>${SHOW.city}</p>`,
- n=>`<div class="fl s5"><div class="tile a"><p>Gerry<br>Potoka</p></div><div class="tile b"><p>Live · ${SHOW.date}</p></div><div class="tile c"><img src="${G}" alt=""></div><div class="tile d"><img src="${G}" alt=""></div><div class="tile e"><p>${SHOW.city.split(',')[0]}</p></div><div class="tile f"><p>${SHOW.venue}</p></div><div class="tile g"><p>Dec 12</p></div>`,
- n=>`<div class="fl s6"><p class="t nm">GERRY POTOKA</p><img class="ph" src="${G}" alt=""><p class="info">${SHOW.date} · ${SHOW.venue}<br>${SHOW.city}</p>`,
- n=>`<div class="fl s7"><p class="t t1">AN EVENING OF COMEDY</p><p class="t nm">Gerry<br>Potoka</p><img class="ph" src="${G}" alt=""><p class="info">${SHOW.date}<br>${SHOW.venue} · ${SHOW.city}</p>`,
- n=>`<div class="fl s8"><div class="burst"></div><p class="t nm">Gerry<br>Potoka</p><img class="ph" src="${G}" alt=""><p class="info">${SHOW.date}<br>${SHOW.venue}</p>`,
- n=>`<div class="fl s9"><div class="dot"></div><img class="ph" src="${G}" alt=""><p class="t nm">Gerry<br>Potoka</p><div class="rule"></div><p class="info">${info}</p>`,
- n=>`<div class="fl s10"><div class="cl" style="left:6cqw;top:30cqw;width:26cqw;height:9cqw"></div><div class="cl" style="right:4cqw;top:44cqw;width:30cqw;height:10cqw"></div><div class="gr"></div><p class="t nm">Gerry Potoka</p><img class="ph" src="${G}" alt=""><p class="info">${info}</p>`,
- n=>`<div class="fl s11"><div class="tape" style="left:-8cqw;bottom:14cqw;transform:rotate(-35deg)"></div><div class="tape" style="right:-8cqw;bottom:34cqw;transform:rotate(35deg)"></div><img class="ph" src="${GBW}" alt="" style="mix-blend-mode:multiply"><p class="t nm">Gerry<br>Potoka</p><p class="info">${info}</p>`,
- n=>`<div class="fl s12"><p class="t nm">Gerry<br>Potoka</p><img class="ph" src="${G}" alt=""><div class="glass"><b>${SHOW.date}</b>${SHOW.venue}<br>${SHOW.city}</div>`
-];
-// Each flyer id (1-12) lets Adam override with flyers/NN.png (a finished image replaces the generated one)
-function flyerHTML(i){const n=String(i+1).padStart(2,'0');return FL[i](n)+`<img class="slot" src="flyers/${n}.png" alt="" onerror="this.remove()"></div>`}
+/* ---- posters ---- */
+const IDS=[1,2,4,6,7,8,9,12,13,14,15,16,17,18,19,21,24,26,27,29,31,33,34,35,36,37,38,39];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const LABEL=i=>'F'+String(i+1).padStart(2,'0');
-
-/* ---- bracket state ---- */
-let pairs=[],pi=0,round=1,winners=[],totalPicks=9,done=0,finalists=[];
-function startRound(list,r){
-  round=r;pairs=[];const l=shuffle(list);
-  for(let i=0;i<l.length;i+=2){pairs.push(l.length-i>=2?[l[i],l[i+1]]:[l[i]])}
+const LABEL=i=>'R'+String(i).padStart(2,'0');
+const posterHTML=i=>`<div class="poster"><img src="ref/${String(i).padStart(2,'0')}.jpg" alt=""></div>`;
+const TARGET=4;
+let pairs=[],pi=0,round=0,winners=[],finalists=[];
+function startRound(list){
+  round++;pairs=[];const l=shuffle(list);
+  for(let i=0;i<l.length;i+=2)pairs.push(l.length-i>=2?[l[i],l[i+1]]:[l[i]]);
   pi=0;winners=[];renderPair();
 }
+function alive(){let n=winners.length;for(let k=pi;k<pairs.length;k++)n+=pairs[k].length;return n}
 function renderPair(){
-  // skip lone leftover (bye)
   while(pi<pairs.length&&pairs[pi].length===1){winners.push(pairs[pi][0]);pi++}
   if(pi>=pairs.length)return endRound();
   const [a,b]=pairs[pi];
-  $('#roundtag').textContent=(round===1?'Round 1 of 2':'Round 2 of 2')+' · '+(pi+1)+' of '+pairs.filter(p=>p.length>1).length;
-  $('#bar').style.width=(done/totalPicks*100)+'%';
-  $('#pair').innerHTML=[a,b].map((x,k)=>`<button class="card" data-i="${x}" aria-label="Option ${k===0?'left':'right'}">${flyerHTML(x)}</button>`).join('');
+  $('#roundtag').textContent='Round '+round+' · '+(pi+1)+' of '+pairs.filter(p=>p.length>1).length;
+  $('#bar').style.width=Math.max(0,Math.min(100,(IDS.length-alive())/(IDS.length-TARGET)*100))+'%';
+  $('#pair').innerHTML=[a,b].map(x=>`<button class="card" data-i="${x}" aria-label="Pick this poster">${posterHTML(x)}</button>`).join('');
   $('#pair').querySelectorAll('.card').forEach(c=>c.onclick=()=>choose(+c.dataset.i,c));
 }
 function choose(i,el){
@@ -303,18 +196,16 @@ $('#neither').onclick=()=>{
 };
 function advance(el){
   if(el)el.classList.add('pick');
-  done++;
   setTimeout(()=>{pi++;renderPair()},el?250:0);
 }
 function endRound(){
-  if(round===1&&winners.length>=2){startRound(winners,2);return}
-  finalists=winners.slice(0,4);
+  if(winners.length>TARGET){startRound(winners);return}
+  finalists=winners.slice();
   send([{type:'finalists',round:'',pair:'',a:'',b:'',pick:finalists.map(LABEL).join(', '),detail:''}]);
-  $('#finals').style.gridTemplateColumns='repeat('+Math.max(1,Math.min(finalists.length,3))+',1fr)';
-  $('#finals').innerHTML=finalists.length?finalists.map(i=>`<div>${flyerHTML(i)}</div>`).join(''):'<p class="muted">You passed on all of them. That is useful to know.</p>';
+  $('#finals').innerHTML=finalists.length?finalists.map(i=>`<div>${posterHTML(i)}</div>`).join(''):'<p class="muted">You passed on all of them. That is useful to know.</p>';
   show('#s-why');
 }
-$('#start').onclick=()=>{show('#s-bracket');startRound([0,1,2,3,4,5,6,7,8,9,10,11],1)};
+$('#start').onclick=()=>{show('#s-bracket');startRound(IDS)};
 $('#toform').onclick=()=>{
   const w=$('#why').value.trim();
   if(w)send([{type:'why',round:'',pair:'',a:'',b:'',pick:'',detail:w}]);
