@@ -32,6 +32,7 @@ p{margin:0 0 1em}
 .card:hover{transform:translateY(-3px)}
 .card.pick{outline:5px solid var(--ink);outline-offset:3px}
 .neither{display:block;margin:0 auto}
+.link{font:inherit;background:none;border:0;color:#5b5555;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px 12px}
 @media(max-width:560px){.pair{gap:10px}}
 /* form */
 fieldset{border:0;padding:0;margin:0 0 28px}
@@ -47,6 +48,7 @@ textarea{min-height:96px;resize:vertical}
 .poster{position:relative;aspect-ratio:4/5;width:100%;background:#e9e4e4;border-radius:12px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.15),0 10px 28px rgba(0,0,0,.14)}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .cap{margin:10px 2px 0;font-size:15px;line-height:1.35}.cap b{display:block;font-size:17px;margin-bottom:2px}
+.read{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px 20px;margin:8px 0 22px}.read h3{margin:0 0 8px;font-size:18px;font-weight:700}.read h3 span{font-family:'Anton';font-weight:400;font-size:30px;text-transform:uppercase;letter-spacing:.02em}.read ul{margin:0;padding-left:20px}.read li{margin:3px 0}
 .finals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
 @media(max-width:620px){.finals{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -71,6 +73,7 @@ textarea{min-height:96px;resize:vertical}
   <h2 id="q">Which one is more you?</h2>
   <div class="pair" id="pair"></div>
   <button class="btn ghost neither" id="neither">Neither</button>
+  <p style="text-align:center;margin:14px 0 0"><button type="button" class="link" id="restart1">Start over</button></p>
 </section>
 
 <!-- WHY -->
@@ -79,11 +82,17 @@ textarea{min-height:96px;resize:vertical}
   <h2>You picked these four</h2>
   <p class="muted">Here is the style of each one.</p>
   <div class="finals" id="finals"></div>
+  <div class="read" id="readbox"></div>
+  <fieldset><legend>Does that sound like you?</legend>
+    <label class="row"><input type="radio" name="readok" value="Yes"> Yes</label>
+    <label class="row"><input type="radio" name="readok" value="Mostly"> Mostly</label>
+    <label class="row"><input type="radio" name="readok" value="Not really"> Not really</label>
+  </fieldset>
   <div class="field">
     <label class="l" for="why">What made you pick these? (optional)</label>
     <textarea id="why" placeholder="A word or two is plenty."></textarea>
   </div>
-  <button class="btn lime" id="toform">Next</button>
+  <button class="btn lime" id="toform">Next</button> <button type="button" class="btn ghost" id="restart2">Start over</button>
 </section>
 
 <!-- FORM -->
@@ -199,6 +208,37 @@ const STYLES={
 38:['Retro illustrated','Hand-lettered type and vintage Latin-poster feel in mint and red.'],
 39:['Repeating type','The name stacked over and over with a saturated face. Impossible to miss.']
 };
+// photo, tone, type, mood
+const TAGS={
+1:['cutout','bright','bold','playful'],2:['bw','dark','bold','serious'],4:['cutout','bright','mixed','playful'],6:['duotone','dark','mixed','retro'],
+7:['duotone','dark','bold','dramatic'],8:['cutout','muted','bold','calm'],9:['color','bright','bold','quirky'],12:['color','bright','bold','playful'],
+13:['illustrated','muted','bold','quirky'],14:['color','bright','bold','quirky'],15:['color','muted','script','calm'],16:['color','muted','hand','quirky'],
+17:['color','warm','bold','dramatic'],18:['color','dark','mixed','retro'],19:['bw','muted','bold','calm'],21:['color','bright','script','playful'],
+24:['bw','bright','bold','quirky'],26:['bw','dark','bold','serious'],27:['color','bright','mixed','quirky'],29:['duotone','bright','bold','playful'],
+31:['color','warm','bold','serious'],33:['duotone','dark','bold','dramatic'],34:['duotone','warm','bold','retro'],35:['duotone','bright','hand','playful'],
+36:['color','muted','bold','calm'],37:['color','dark','script','dramatic'],38:['illustrated','bright','hand','retro'],39:['duotone','bright','bold','playful']
+};
+const PH={photo:{bw:'black-and-white photos',duotone:'two-color (duotone) photos',color:'full-color photos',cutout:'cut-out photos',illustrated:'illustration'},
+ tone:{bright:'bright, saturated color',dark:'dark, moody color',muted:'soft, muted color',warm:'warm gold and orange tones'},
+ type:{bold:'big, bold type',script:'script lettering',hand:'hand-lettered type'},
+ mood:{playful:'a playful feel',serious:'a serious, gritty feel',quirky:'a quirky, deadpan feel',calm:'a calm, minimal feel',retro:'a retro feel',dramatic:'a dramatic, cinematic feel'}};
+const SHORT={photo:{bw:'black-and-white',duotone:'duotone',color:'full-color',cutout:'cut-out',illustrated:'illustrated'},tone:{bright:'bright',dark:'dark',muted:'soft',warm:'warm'},type:{bold:'big type',script:'script',hand:'hand-lettered'},mood:{playful:'playful',serious:'serious',quirky:'quirky',calm:'calm',retro:'retro',dramatic:'dramatic'}};
+const DIMS=['photo','tone','type','mood'];
+function readStyle(f){
+  const n=f.length,lines=[],words=[];
+  DIMS.forEach((d,k)=>{
+    const c={};f.forEach(i=>{const v=TAGS[i][k];c[v]=(c[v]||0)+1});
+    const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+    if(!top||!PH[d][top[0]])return;
+    if(top[1]===n&&n>1)lines.push('All '+n+' have '+PH[d][top[0]]+'.');
+    else if(top[1]>=3)lines.push(top[1]+' of '+n+' have '+PH[d][top[0]]+'.');
+    if(top[1]>=3&&!(d==='photo'&&top[0]==='color'))words.push([d,SHORT[d][top[0]]]);
+  });
+  const order={mood:0,tone:1,type:2,photo:3};words.sort((a,b)=>order[a[0]]-order[b[0]]);
+  const head=words.length?words.slice(0,3).map(w=>w[1]).join(', '):'a mix of a few directions';
+  if(!lines.length||words.length<2){const m=[...new Set(f.map(i=>TAGS[i][3]))];if(m.length>1)lines.push('Your four range from '+m.slice(0,-1).map(x=>SHORT.mood[x]).join(', ')+' to '+SHORT.mood[m[m.length-1]]+'.')}
+  return {head:head,lines:lines};
+}
 const TARGET=4;
 let pairs=[],pi=0,round=0,winners=[],finalists=[];
 function startRound(list){
@@ -235,10 +275,22 @@ function endRound(){
   finalists=winners.slice();
   send([{type:'finalists',round:'',pair:'',a:'',b:'',pick:finalists.map(LABEL).join(', '),detail:finalists.map(i=>STYLES[i][0]).join(' | ')}]);
   $('#finals').innerHTML=finalists.length?finalists.map(i=>`<div>${posterHTML(i)}<p class="cap"><b>${STYLES[i][0]}</b>${STYLES[i][1]}</p></div>`).join(''):'<p class="muted">You passed on all of them. That is useful to know.</p>';
+  const R=readStyle(finalists);
+  $('#readbox').innerHTML=finalists.length?`<h3>Your style reads as:<br><span>${R.head}</span></h3>`+(R.lines.length?'<ul>'+R.lines.map(l=>'<li>'+l+'</li>').join('')+'</ul>':'<p class="muted">Your four are different from each other, which tells me you like a few directions.</p>'):'';
+  window.__read=finalists.length?(R.head+' | '+R.lines.join(' ')):'';
   show('#s-why');
 }
 $('#start').onclick=()=>{show('#s-bracket');startRound(IDS)};
+function restart(){
+  if(!confirm('Start the posters over from the beginning?'))return;
+  send([{type:'restart',round:round,pair:pi+1,a:'',b:'',pick:'',detail:''}]);
+  finalists=[];round=0;$('#why').value='';document.querySelectorAll('[name=readok]').forEach(x=>x.checked=false);window.__read='';
+  show('#s-bracket');startRound(IDS);
+}
+$('#restart1').onclick=restart;$('#restart2').onclick=restart;
 $('#toform').onclick=()=>{
+  const ok=(document.querySelector('[name=readok]:checked')||{}).value||'';
+  send([{type:'read',round:'',pair:'',a:window.__read||'',b:'',pick:ok,detail:''}]);
   const w=$('#why').value.trim();
   if(w)send([{type:'why',round:'',pair:'',a:'',b:'',pick:'',detail:w}]);
   show('#s-form');
@@ -259,7 +311,7 @@ $('#f').addEventListener('submit',e=>{
   ];
   fields.forEach(([k,v])=>{rows.push({type:'form',round:'',pair:'',a:k,b:'',pick:'',detail:v});sum.push(k+': '+(v||'(blank)'))});
   const why=$('#why').value.trim();
-  const picks='Finalists: '+finalists.map(i=>LABEL(i)+' ('+STYLES[i][0]+')').join(', ')+(why?'\nWhy: '+why:'');
+  const picks='Style read: '+(window.__read||'n/a')+'\nSound like him? '+((document.querySelector('[name=readok]:checked')||{}).value||'(no answer)')+'\nFinalists: '+finalists.map(i=>LABEL(i)+' ('+STYLES[i][0]+')').join(', ')+(why?'\nWhy: '+why:'');
   $('#submit').disabled=true;$('#submit').textContent='Sending...';
   send(rows,true,'Session '+SESSION+'\n'+picks+'\n\n'+sum.join('\n'));
   setTimeout(()=>show('#s-done'),900);
