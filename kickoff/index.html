@@ -46,6 +46,7 @@ textarea{min-height:96px;resize:vertical}
 .err{color:#b00020;font-weight:700;margin-top:8px;min-height:1.2em}
 .poster{position:relative;aspect-ratio:4/5;width:100%;background:#e9e4e4;border-radius:12px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.15),0 10px 28px rgba(0,0,0,.14)}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.cap{margin:10px 2px 0;font-size:15px;line-height:1.35}.cap b{display:block;font-size:17px;margin-bottom:2px}
 .finals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
 @media(max-width:620px){.finals{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -75,7 +76,8 @@ textarea{min-height:96px;resize:vertical}
 <!-- WHY -->
 <section class="screen" id="s-why">
   <p class="tag">Nice. Here are your last four.</p>
-  <h2>Your finalists</h2>
+  <h2>You picked these four</h2>
+  <p class="muted">Here is the style of each one.</p>
   <div class="finals" id="finals"></div>
   <div class="field">
     <label class="l" for="why">What made you pick these? (optional)</label>
@@ -167,6 +169,36 @@ const IDS=[1,2,4,6,7,8,9,12,13,14,15,16,17,18,19,21,24,26,27,29,31,33,34,35,36,3
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LABEL=i=>'R'+String(i).padStart(2,'0');
 const posterHTML=i=>`<div class="poster"><img src="ref/${String(i).padStart(2,'0')}.jpg" alt=""></div>`;
+const STYLES={
+1:['Bold cut-out','Bright flat color, heavy condensed type, photos cut out with a sticker outline.'],
+2:['Dark & cinematic','Black-and-white portrait with one red accent. Feels like a movie poster.'],
+4:['Paper collage','Torn paper, halftone texture and a cut-out photo layered together.'],
+6:['Vintage club night','Grainy, deep red and old-ticket typography. Like a poster from a real comedy club.'],
+7:['Stylized stage','Moody teal backdrop with big stacked type. Dramatic but still playful.'],
+8:['Clean & friendly','Cream background, one round photo, simple bold type. Easy to read at a glance.'],
+9:['Quirky illustrated','Flat color, a hand-drawn frame and a deadpan full-body photo.'],
+12:['Playful & colorful','Saturated colors with a prop or gag baked into the image. The humor is in the poster.'],
+13:['Surreal illustration','A detailed, illustrated collage that rewards a second look.'],
+14:['Deadpan on color','A straight-faced portrait on flat pink with minimal text. The face does the joke.'],
+15:['Soft & elegant','Script type and a muted, calm photo. Understated and a little fancy.'],
+16:['Hand-marked','Marker drawn straight onto the photo. Raw, homemade, funny.'],
+17:['Big tour poster','Warm gradient, huge type, lots of detail. Feels like a major touring act.'],
+18:['Retro rock','Black background, a framed photo and old-school lettering.'],
+19:['Minimal & bold','Light gray, one big red headline and one action photo. Lots of breathing room.'],
+21:['Neon pop','Purple glow and neon lettering. Glam and loud.'],
+24:['Concept art','The photo and the type split into one visual idea. Bright yellow and teal.'],
+26:['Gritty black & white','Textured, raw photography with bright marker-style accents.'],
+27:['Editorial collage','Cropped photos and offbeat layout, like a magazine spread.'],
+29:['Duotone grid','The same person repeated in two-color panels with bold type.'],
+31:['Warm gold','Full-body photo on solid gold with a condensed headline. Confident and simple.'],
+33:['Layered silhouettes','Rainbow echoes of one figure. Cinematic and graphic.'],
+34:['Retro print','Two-color printed look with a vintage card feel.'],
+35:['Riso print','Loud, hand-printed look in primary colors with lots of energy.'],
+36:['Calm & minimal','Muted tan, soft pose and plenty of space. Relaxed.'],
+37:['Spotlight','Dark theater, one spotlight and casual lowercase type.'],
+38:['Retro illustrated','Hand-lettered type and vintage Latin-poster feel in mint and red.'],
+39:['Repeating type','The name stacked over and over with a saturated face. Impossible to miss.']
+};
 const TARGET=4;
 let pairs=[],pi=0,round=0,winners=[],finalists=[];
 function startRound(list){
@@ -201,8 +233,8 @@ function advance(el){
 function endRound(){
   if(winners.length>TARGET){startRound(winners);return}
   finalists=winners.slice();
-  send([{type:'finalists',round:'',pair:'',a:'',b:'',pick:finalists.map(LABEL).join(', '),detail:''}]);
-  $('#finals').innerHTML=finalists.length?finalists.map(i=>`<div>${posterHTML(i)}</div>`).join(''):'<p class="muted">You passed on all of them. That is useful to know.</p>';
+  send([{type:'finalists',round:'',pair:'',a:'',b:'',pick:finalists.map(LABEL).join(', '),detail:finalists.map(i=>STYLES[i][0]).join(' | ')}]);
+  $('#finals').innerHTML=finalists.length?finalists.map(i=>`<div>${posterHTML(i)}<p class="cap"><b>${STYLES[i][0]}</b>${STYLES[i][1]}</p></div>`).join(''):'<p class="muted">You passed on all of them. That is useful to know.</p>';
   show('#s-why');
 }
 $('#start').onclick=()=>{show('#s-bracket');startRound(IDS)};
@@ -227,7 +259,7 @@ $('#f').addEventListener('submit',e=>{
   ];
   fields.forEach(([k,v])=>{rows.push({type:'form',round:'',pair:'',a:k,b:'',pick:'',detail:v});sum.push(k+': '+(v||'(blank)'))});
   const why=$('#why').value.trim();
-  const picks='Finalists: '+finalists.map(LABEL).join(', ')+(why?'\nWhy: '+why:'');
+  const picks='Finalists: '+finalists.map(i=>LABEL(i)+' ('+STYLES[i][0]+')').join(', ')+(why?'\nWhy: '+why:'');
   $('#submit').disabled=true;$('#submit').textContent='Sending...';
   send(rows,true,'Session '+SESSION+'\n'+picks+'\n\n'+sum.join('\n'));
   setTimeout(()=>show('#s-done'),900);
