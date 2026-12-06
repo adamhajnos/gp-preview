@@ -509,7 +509,8 @@ function render(p){
   // panel grows from a small band to a full-bleed block
   const k=seg(p,T.panel);
   const w0=hero.clientWidth*BOX.w, h0=vh*BOX.h, cy0=vh*(BOX.top+BOX.h/2);
-  const pw=lerp(w0, vw*1.2, k), ph=lerp(h0, vh, k), cy=lerp(cy0, vh/2, k);
+  const kk=vw<=600? Math.max(k, seg(p,SCENE.bg)) : k;   // phones: once the box turns purple it fills the whole screen, edge to edge
+  const pw=lerp(w0, vw*1.2, kk), ph=lerp(h0, vh, kk), cy=lerp(cy0, vh/2, kk);
   panel.style.width = pw+'px';
   panel.style.height= ph+'px';
   panel.style.top = cy+'px';
