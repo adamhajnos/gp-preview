@@ -198,21 +198,27 @@ const LOGO_TOP = 0.038; // final logo top as a fraction of viewport height
 const LOGO_END = { x: 0.04, y: 0.035, w: 0.16 };   // logo box: left/top/width as fractions of the viewport
 let base={x:0,y:0,w:1};
 const BOX_DESK={...BOX};
-const SHOWS_H=()=>innerWidth<=600?0.215:0.17;   // phones get a taller shows box for two-line rows
+let SHOWS_FR=null, PDROP=PORTRAIT_DROP, COMP_W=0;
+const SHOWS_H=()=>innerWidth<=600?0.215:(SHOWS_FR??0.17);   // phones get a taller shows box for two-line rows
 function fitName(){   // phones: name stacks, both words as wide as the black box; box + photo are placed under it
   const narrow=matchMedia('(max-width:600px)').matches, vh=innerHeight;
   const titles=document.querySelectorAll('.title'), port=$('portrait');
   titles.forEach(t=>{ t.style.fontSize=''; t.style.paddingTop=''; const a=t.querySelector('.w1'); if(a) a.style.fontSize=''; });
-  port.style.height=''; Object.assign(BOX,BOX_DESK);
-  if(!narrow){   // desktop/tablet: the name, black box and shows box all share one width
+  port.style.height=''; Object.assign(BOX,BOX_DESK); SHOWS_FR=null; PDROP=PORTRAIT_DROP; COMP_W=0;
+  [shows,showsG].forEach(el=>{ el.style.fontSize=''; el.style.padding=''; el.style.gap=''; });
+  if(!narrow){   // tablet/desktop: one locked composition (Adam's approved proportions), scaled as a unit
     const pw=hero.clientWidth, nameW=()=>{ const a=l1.querySelector('.w1').getBoundingClientRect(), b=l1.querySelector('.w2').getBoundingClientRect(); return b.right-a.left; };
+    const Wc=Math.min(pw*BOX_DESK.w, vh*0.97/0.84); COMP_W=Wc;            // shared width of name, box and shows box
     const fs=parseFloat(getComputedStyle(l1.parentElement).fontSize);
-    let f=fs*(pw*BOX_DESK.w)/Math.max(1,nameW());       // size the name to the box width...
-    f=Math.min(f, vh*0.25);                               // ...unless that makes it too tall for the screen
-    titles.forEach(t=>t.style.fontSize=f+'px');
-    BOX.w=Math.min(BOX_DESK.w, nameW()/pw);               // then the box (and shows box) match the name exactly
-    const N=l1.getBoundingClientRect().bottom/vh, bot=BOX.top+BOX.h;   // never let the box start above the name
-    if(N+0.015>BOX.top){ BOX.top=N+0.015; BOX.h=bot-BOX.top; } return; }
+    titles.forEach(t=>t.style.fontSize=(fs*Wc/Math.max(1,nameW()))+'px');
+    titles.forEach(t=>t.style.paddingTop=(Math.max(0,(vh-0.84*Wc)/2)+0.031*Wc)+'px');   // centre the composition vertically
+    BOX.w=Wc/pw;
+    const N=l1.getBoundingClientRect().bottom, showsTop=N+0.455*Wc, SH=0.157*Wc;
+    BOX.top=(N+0.015*Wc)/vh; BOX.h=(showsTop-0.03*vh)/vh-BOX.top; SHOWS_FR=SH/vh;
+    const pH=0.64*Wc; port.style.height=pH+'px';                          // middle Gerry: fixed size, head breaks into the name
+    PDROP=((N-0.07*Wc+pH)-vh*(BOX.top+BOX.h))/vh;
+    [shows,showsG].forEach(el=>{ el.style.fontSize=(0.0155*Wc)+'px'; el.style.padding=(0.016*Wc)+'px '+(0.026*Wc)+'px'; el.style.gap=(0.007*Wc)+'px'; });
+    return; }
   const boxW=hero.clientWidth*BOX.w;
   titles.forEach(t=>{ t.style.paddingTop='3.5vh'; const a=t.querySelector('.w1'), b=t.querySelector('.w2'); if(!a||!b) return;
     const fs=parseFloat(getComputedStyle(t).fontSize); t.style.fontSize=(fs*boxW/Math.max(1,b.getBoundingClientRect().width))+'px';
@@ -408,7 +414,7 @@ function drawScene(p, pr){
     c.globalAlpha=1; }
   // lavender bursts behind him
   const bt=clamp((p-SCENE.burst[0])/(SCENE.burst[1]-SCENE.burst[0]));
-  if(bt>0){ const base=Math.min(W*.42,H*.62);
+  if(bt>0){ const base=COMP_W? COMP_W*.46 : Math.min(W*.42,H*.62);
     for(let j=BURSTS.length-1;j>=0;j--){ const B=BURSTS[j], t=clamp((bt-B.d)/(1-B.d)); if(t<=0) continue;
       const g=outBack(t), R=base*B.s*Math.max(.02,g), cx=W/2+B.dx*W, cy=fy+fh*.42+B.dy*H, sh=Math.max(3,R*.018);
       c.fillStyle='#B7A3FF'; pathBurst(c,B.pts,cx,cy,R); c.fill(); } }
@@ -419,7 +425,7 @@ function drawScene(p, pr){
     const g=outBack(t), e=clamp(t*1.4), ox=W/2, oy=fy+fh*.42;
     const im=STK[it.n]; if(!im||!im.complete||!im.naturalWidth) return;
     const narrow=W<640, ar=im.naturalWidth/im.naturalHeight, nb=l1.getBoundingClientRect().bottom-cr.top, stop=H*(BOX.top+BOX.h+0.03);
-    const hDesk=(stop-nb)*1.06;   // tablet/desktop: from just under the name down past the shows box top
+    const hDesk=(stop-nb)*1.16;   // tablet/desktop: from just under the name down past the shows box top
     const h1=!narrow? hDesk : narrow? Math.min(H*.36, W*.52/ar) : Math.min(it.s*H, W*.34/ar), w1=h1*ar;   // phones: bigger, so they read beside him   // cap size so narrow (phone) screens still fit
     const cs=Math.abs(Math.cos(it.r)), sn=Math.abs(Math.sin(it.r)), hx=(w1*cs+h1*sn)/2, hy=(w1*sn+h1*cs)/2, m=Math.min(W,H)*.02;
     const tx=!narrow? Math.min(W-w1/2-m, Math.max(w1/2+m, it.x<.5? fx-w1*.16 : fx+fw+w1*.16)) : narrow? (it.x<.5? W*.25 : W*.75) : clamp((it.x*W-hx-m)/Math.max(1,W-2*hx-2*m))*(W-2*hx-2*m)+hx+m, ty=!narrow? nb-H*.005+h1/2 : narrow? H*BOX.top-H*.08+h1/2 : clamp((it.y*H-hy-m)/Math.max(1,H-2*hy-2*m))*(H-2*hy-2*m)+hy+m;   // keep the whole sticker inside the window
@@ -520,7 +526,7 @@ function render(p){
 
   // portrait: rotate + scale + drift
   const q=seg(p,T.portrait);
-  portrait.style.bottom=(vh-(cy0+h0/2)-PORTRAIT_DROP*vh)+'px';
+  portrait.style.bottom=(vh-(cy0+h0/2)-PDROP*vh)+'px';
   portrait.style.transform=`translateX(calc(-50% + ${(PORTRAIT_X+q*PORTRAIT_END.x)*vw}px)) translateY(${q*PORTRAIT_END.y*vh}px) rotate(${q*PORTRAIT_END.rotate}deg) scale(${lerp(1,PORTRAIT_END.scale,q)})`;
 
   // text layers
