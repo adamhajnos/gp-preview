@@ -502,16 +502,18 @@ function drawCity(p, pr){          // pr = panel rect {l,t,w,h}
 
 function render(p){
   p=p*0.68;   // every animation is done by 0.65, so map the full scroll onto 0..0.68 (no dead scroll at the end)
-  const vw=innerWidth, vh=innerHeight;
+  const vw=innerWidth, vh=innerHeight, PHONE=Math.min(innerWidth,document.documentElement.clientWidth)<=600;
 
   // title lines collapse toward the panel and fade
   const t=seg(p,T.titleOut);
   // panel grows from a small band to a full-bleed block
   const k=seg(p,T.panel);
   const w0=hero.clientWidth*BOX.w, h0=vh*BOX.h, cy0=vh*(BOX.top+BOX.h/2);
-  const kk=vw<=600? Math.max(k, seg(p,SCENE.bg)) : k;
-  const kw=vw<=600 && p>=SCENE.bg[0] ? 1 : kk;   // phones: the moment the box starts turning purple it spans the full screen width
-  const pw=lerp(w0, vw*1.2, kw), ph=lerp(h0, vh, kk), cy=lerp(cy0, vh/2, kk);
+  const kk=PHONE? Math.max(k, seg(p,SCENE.bg)) : k;
+  const kw=PHONE && p>=SCENE.bg[0] ? 1 : kk;   // phones: the moment the box starts turning purple it spans the full screen width
+  let pw=lerp(w0, vw*1.2, kw), ph=lerp(h0, vh, kk), cy=lerp(cy0, vh/2, kk);
+  if(PHONE && p>=SCENE.bg[0]){   // phones: once the purple starts it fills the screen side to side and down to the bottom; only the top edge keeps rising
+    const top=lerp(vh*BOX.top, 0, kk); pw=Math.max(pw, vw*1.2); ph=vh-top+2; cy=top+ph/2; }
   panel.style.width = pw+'px';
   panel.style.height= ph+'px';
   panel.style.top = cy+'px';
