@@ -84,7 +84,6 @@ body{padding:0 var(--frame)}
 /* ============ NEXT SECTION: chapter tiles ============ */
 .chapters{background:var(--ink);padding:10vh 0 14vh;margin:0 calc(var(--frame)*-1)}   /* full-bleed: no side margins */
 .chapters{position:relative;background:linear-gradient(transparent 44px,var(--ink) 44px);padding-top:calc(10vh + 46px)}   /* the tear starts below the hero, never on top of it */
-@media (max-width:600px){.chapters{background:linear-gradient(transparent calc(44px + 6vh),var(--ink) calc(44px + 6vh));padding-top:calc(10vh + 46px + 6vh)}.chapters::before{top:6vh!important}}
 .chapters::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2C60%20L0.0%2C22.2%20L27.8%2C25.3%20L60.2%2C24.3%20L92.2%2C11.5%20L113.5%2C28.0%20L139.1%2C27.2%20L152.1%2C19.4%20L168.3%2C20.8%20L192.1%2C11.2%20L207.6%2C16.0%20L239.4%2C24.8%20L253.6%2C25.3%20L267.2%2C22.1%20L280.6%2C11.0%20L311.4%2C14.8%20L326.8%2C28.7%20L357.6%2C16.2%20L390.5%2C20.7%20L416.8%2C14.7%20L449.2%2C23.4%20L482.2%2C27.1%20L499.6%2C17.5%20L513.9%2C13.6%20L525.8%2C16.4%20L550.3%2C11.1%20L576.6%2C17.1%20L594.3%2C25.7%20L615.9%2C16.7%20L637.6%2C23.7%20L649.3%2C28.6%20L660.2%2C24.5%20L690.4%2C11.3%20L719.2%2C17.6%20L743.2%2C11.2%20L754.7%2C14.3%20L787.4%2C14.5%20L815.5%2C27.7%20L847.9%2C17.2%20L866.7%2C20.4%20L895.2%2C12.9%20L923.1%2C25.4%20L953.6%2C11.7%20L986.2%2C12.6%20L1004.5%2C22.0%20L1036.4%2C17.1%20L1068.4%2C20.8%20L1086.2%2C16.7%20L1100.7%2C12.4%20L1114.6%2C23.4%20L1148.3%2C13.9%20L1159.9%2C28.8%20L1182.7%2C18.3%20L1198.7%2C21.7%20L1228.4%2C19.2%20L1248.7%2C12.0%20L1280.5%2C11.6%20L1302.5%2C26.1%20L1315.9%2C24.2%20L1348.6%2C22.3%20L1377.4%2C12.9%20L1398.0%2C13.7%20L1428.1%2C16.3%20L1440.0%2C29.0%20L1440%2C60%20Z%22%20fill%3D%22%23E9E4D6%22/%3E%3Cpath%20d%3D%22M0%2C60%20L0.0%2C30.3%20L27.8%2C34.2%20L60.2%2C30.0%20L92.2%2C17.5%20L113.5%2C35.4%20L139.1%2C33.1%20L152.1%2C24.2%20L168.3%2C26.2%20L192.1%2C15.1%20L207.6%2C21.3%20L239.4%2C33.7%20L253.6%2C34.1%20L267.2%2C28.9%20L280.6%2C17.0%20L311.4%2C19.8%20L326.8%2C32.2%20L357.6%2C20.8%20L390.5%2C28.4%20L416.8%2C22.9%20L449.2%2C28.6%20L482.2%2C34.8%20L499.6%2C25.2%20L513.9%2C20.8%20L525.8%2C23.4%20L550.3%2C18.6%20L576.6%2C22.3%20L594.3%2C33.0%20L615.9%2C21.4%20L637.6%2C29.6%20L649.3%2C36.2%20L660.2%2C31.6%20L690.4%2C16.1%20L719.2%2C26.3%20L743.2%2C18.1%20L754.7%2C20.7%20L787.4%2C17.6%20L815.5%2C34.0%20L847.9%2C21.7%20L866.7%2C27.5%20L895.2%2C18.7%20L923.1%2C33.3%20L953.6%2C18.5%20L986.2%2C20.4%20L1004.5%2C27.1%20L1036.4%2C24.0%20L1068.4%2C28.2%20L1086.2%2C24.7%20L1100.7%2C17.5%20L1114.6%2C31.5%20L1148.3%2C22.1%20L1159.9%2C35.9%20L1182.7%2C27.2%20L1198.7%2C30.4%20L1228.4%2C25.3%20L1248.7%2C18.2%20L1280.5%2C15.6%20L1302.5%2C34.1%20L1315.9%2C32.8%20L1348.6%2C28.2%20L1377.4%2C20.1%20L1398.0%2C21.0%20L1428.1%2C23.7%20L1440.0%2C33.0%20L1440%2C60%20Z%22%20fill%3D%22%23141414%22/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;pointer-events:none;z-index:2}   /* torn-paper top edge */
 .chapters h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(36px,6vw,72px);padding:0 4vw 5vh}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4vw 12px;scrollbar-width:none}
@@ -200,7 +199,7 @@ const LOGO_END = { x: 0.04, y: 0.035, w: 0.16 };   // logo box: left/top/width a
 let base={x:0,y:0,w:1};
 const BOX_DESK={...BOX};
 let SHOWS_FR=null, PDROP=PORTRAIT_DROP, COMP_W=0;
-const SHOWS_H=()=>innerWidth<=600?0.215:(SHOWS_FR??0.17);   // phones get a taller shows box for two-line rows
+const SHOWS_H=()=>SHOWS_FR ?? (innerWidth<=600?0.215:0.17);   // phones get a taller shows box for two-line rows
 function fitName(){   // phones: name stacks, both words as wide as the black box; box + photo are placed under it
   const narrow=matchMedia('(max-width:600px)').matches, vh=innerHeight;
   const titles=document.querySelectorAll('.title'), port=$('portrait');
@@ -225,7 +224,8 @@ function fitName(){   // phones: name stacks, both words as wide as the black bo
     const fs=parseFloat(getComputedStyle(t).fontSize); t.style.fontSize=(fs*boxW/Math.max(1,b.getBoundingClientRect().width))+'px';
     a.style.fontSize=(b.getBoundingClientRect().width/Math.max(1,a.getBoundingClientRect().width))+'em'; });
   const N=l1.getBoundingClientRect().bottom/vh;          // bottom of POTOKA, as a fraction of the screen
-  BOX.h=0.33; BOX.top=N+0.06;                             // box sits a little under the name
+  SHOWS_FR=182/vh;                                         // phones: shows box is sized to its 4 two-line rows
+  BOX.top=N+0.06; BOX.h=Math.max(0.2, Math.min(0.36, 1-BOX.top-0.03-SHOWS_FR-14/vh));   // black box fills what's left, so the shows box always ends inside the screen
   const B=BOX.top+BOX.h;
   port.style.height=((B+PORTRAIT_DROP-(N+0.012))*vh)+'px';   // his head starts just under the name and breaks the box top
 }
@@ -410,7 +410,7 @@ function drawScene(p, pr){
   const a=seg(p,SCENE.bg);
   const am=seg(p,[0.50,0.56]);   // page margins only turn purple once the box already spans the window
   const bgc=`rgb(${Math.round(lerp(255,138,am))},${Math.round(lerp(251,40,am))},${Math.round(lerp(240,236,am))})`;   // the page frame beside the hero turns purple too, so it fills the whole window
-  document.documentElement.style.background=bgc; document.body.style.background=bgc; $('bgfull').style.opacity=am;
+  document.documentElement.style.background=bgc; document.body.style.background=am>0?'transparent':bgc;   // let the fixed purple texture show below the hero $('bgfull').style.opacity=am;
   if(a>0){ c.globalAlpha=a; c.fillStyle='#8A3FFC'; c.fillRect(pr.l,pr.t,pr.w,pr.h);
     if(BGTEX.complete&&BGTEX.naturalWidth){ const VW=document.documentElement.clientWidth, VH=innerHeight, k=Math.max(VW/BGTEX.naturalWidth,VH/BGTEX.naturalHeight); const iw=BGTEX.naturalWidth*k, ih=BGTEX.naturalHeight*k; c.drawImage(BGTEX,(VW-iw)/2-cr.left,(VH-ih)/2,iw,ih); }   // same mapping as the fixed layer, so the margins match exactly
     c.globalAlpha=1; }
