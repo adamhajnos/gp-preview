@@ -229,7 +229,8 @@ function fitName(){   // phones: name stacks, both words as wide as the black bo
   const B=BOX.top+BOX.h;
   port.style.height=((B+PORTRAIT_DROP-(N+0.012))*vh)+'px';   // his head starts just under the name and breaks the box top
 }
-function measure(){ l1.style.transform='none'; fitName(); sizeCity(); const r=l1.getBoundingClientRect(); base={x:r.left,y:r.top,w:r.width}; }
+function measure(){ document.querySelector('.pin').style.height=innerHeight+'px';   // iOS Safari: 100vh is taller than the visible screen, so pin to the real height
+  l1.style.transform='none'; fitName(); sizeCity(); const r=l1.getBoundingClientRect(); base={x:r.left,y:r.top,w:r.width}; }
 let target=0, current=0;
 function readScroll(){
   const r=hero.getBoundingClientRect();
@@ -535,6 +536,7 @@ function render(p){
   const i=seg(p,T.intro);
   intro.style.opacity=i; intro.style.transform=`translate(-50%,${(1-i)*40}px)`;
   cue.style.opacity=1-seg(p,T.cue);
+  cue.style.visibility = (vh-vh*(BOX.top+BOX.h+0.03+SHOWS_H()))<40 ? 'hidden' : '';   // no room under the shows box: hide the arrow rather than overlap
   // shows strip: stays put; the green copy only shows where the growing black box overlaps it
   for(const el of [shows,showsG]){
     el.style.width=(hero.clientWidth*BOX.w)+'px';
