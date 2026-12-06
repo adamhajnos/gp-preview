@@ -203,7 +203,14 @@ function fitName(){   // phones: name stacks, both words as wide as the black bo
   const titles=document.querySelectorAll('.title'), port=$('portrait');
   titles.forEach(t=>{ t.style.fontSize=''; t.style.paddingTop=''; const a=t.querySelector('.w1'); if(a) a.style.fontSize=''; });
   port.style.height=''; Object.assign(BOX,BOX_DESK);
-  if(!narrow){ const N=l1.getBoundingClientRect().bottom/vh, bot=BOX.top+BOX.h;   // wide screens: never let the box start above the name
+  if(!narrow){   // desktop/tablet: the name, black box and shows box all share one width
+    const pw=hero.clientWidth, nameW=()=>{ const a=l1.querySelector('.w1').getBoundingClientRect(), b=l1.querySelector('.w2').getBoundingClientRect(); return b.right-a.left; };
+    const fs=parseFloat(getComputedStyle(l1.parentElement).fontSize);
+    let f=fs*(pw*BOX_DESK.w)/Math.max(1,nameW());       // size the name to the box width...
+    f=Math.min(f, vh*0.25);                               // ...unless that makes it too tall for the screen
+    titles.forEach(t=>t.style.fontSize=f+'px');
+    BOX.w=Math.min(BOX_DESK.w, nameW()/pw);               // then the box (and shows box) match the name exactly
+    const N=l1.getBoundingClientRect().bottom/vh, bot=BOX.top+BOX.h;   // never let the box start above the name
     if(N+0.015>BOX.top){ BOX.top=N+0.015; BOX.h=bot-BOX.top; } return; }
   const boxW=hero.clientWidth*BOX.w;
   titles.forEach(t=>{ t.style.paddingTop='3.5vh'; const a=t.querySelector('.w1'), b=t.querySelector('.w2'); if(!a||!b) return;
