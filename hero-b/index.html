@@ -130,6 +130,7 @@ body{padding:0 var(--frame)}
 
     <h1 class="title green" id="titleG" aria-hidden="true"><span><i class="w1">Gerry</i> <i class="w2">Potoka</i></span></h1>
 
+    <canvas class="city" id="sides" style="z-index:2"></canvas>   <!-- phones: side Gerrys sit in front of the name -->
     <p class="welcome" id="welcome">Welcome<br>Home</p>
 
     <canvas class="city" id="rim" style="z-index:3"></canvas>
@@ -240,6 +241,7 @@ function sizeCity(){
   cityW=hero.clientWidth+2*FR; cityH=innerHeight;
   cityCv.width=Math.round(cityW*dpr); cityCv.height=Math.round(cityH*dpr);
   cctx.setTransform(dpr,0,0,dpr,0,0);
+  const sd=$('sides'); sd.width=cityCv.width; sd.height=cityCv.height; sd.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
   const rc=$('rim'); rc.width=cityCv.width; rc.height=cityCv.height; rc.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
 }
 function buildCity(){}
@@ -410,18 +412,21 @@ function drawScene(p, pr){
     for(let j=BURSTS.length-1;j>=0;j--){ const B=BURSTS[j], t=clamp((bt-B.d)/(1-B.d)); if(t<=0) continue;
       const g=outBack(t), R=base*B.s*Math.max(.02,g), cx=W/2+B.dx*W, cy=fy+fh*.42+B.dy*H, sh=Math.max(3,R*.018);
       c.fillStyle='#B7A3FF'; pathBurst(c,B.pts,cx,cy,R); c.fill(); } }
-  // sticker objects pop out from behind him
+  // sticker objects pop out from behind him (on phones they draw on a layer above the name)
+  const sdc=$('sides').getContext('2d'); sdc.clearRect(0,0,W,H); sdc.save(); sdc.beginPath(); sdc.rect(pr.l,pr.t,pr.w,pr.h); sdc.clip();
   SCENE_ITEMS.forEach((it,i)=>{
     const st=SCENE.pop[0], t=clamp((p-st)/(SCENE.dur*1.6)); if(t<=0) return;   // both fan out together
     const g=outBack(t), e=clamp(t*1.4), ox=W/2, oy=fy+fh*.42;
     const im=STK[it.n]; if(!im||!im.complete||!im.naturalWidth) return;
     const narrow=W<640, ar=im.naturalWidth/im.naturalHeight, h1=narrow? Math.min(H*.36, W*.52/ar) : Math.min(it.s*H, W*.34/ar), w1=h1*ar;   // phones: bigger, so they read beside him   // cap size so narrow (phone) screens still fit
     const cs=Math.abs(Math.cos(it.r)), sn=Math.abs(Math.sin(it.r)), hx=(w1*cs+h1*sn)/2, hy=(w1*sn+h1*cs)/2, m=Math.min(W,H)*.02;
-    const tx=narrow? (it.x<.5? W*.17 : W*.83) : clamp((it.x*W-hx-m)/Math.max(1,W-2*hx-2*m))*(W-2*hx-2*m)+hx+m, ty=narrow? H*BOX.top+h1/2+H*.01 : clamp((it.y*H-hy-m)/Math.max(1,H-2*hy-2*m))*(H-2*hy-2*m)+hy+m;   // keep the whole sticker inside the window
+    const tx=narrow? (it.x<.5? W*.25 : W*.75) : clamp((it.x*W-hx-m)/Math.max(1,W-2*hx-2*m))*(W-2*hx-2*m)+hx+m, ty=narrow? H*BOX.top-H*.08+h1/2 : clamp((it.y*H-hy-m)/Math.max(1,H-2*hy-2*m))*(H-2*hy-2*m)+hy+m;   // keep the whole sticker inside the window
     const u=1-Math.pow(1-t,3), x=lerp(ox,tx,u), h=h1, w=h*ar;   // like a hand of cards: full size, slides out from behind him and tilts from the bottom
-    c.save(); c.shadowColor='rgba(20,20,20,.45)'; c.shadowBlur=Math.max(8,h*.02); c.shadowOffsetX=h*.009; c.shadowOffsetY=h*.013;   // paper cut-out shadow
-    c.translate(x,ty+h/2); c.rotate(it.r*u); c.drawImage(im,-w/2,-h,w,h); c.restore();
+    const k=narrow? sdc : c;
+    k.save(); k.shadowColor='rgba(20,20,20,.45)'; k.shadowBlur=Math.max(8,h*.02); k.shadowOffsetX=h*.009; k.shadowOffsetY=h*.013;   // paper cut-out shadow
+    k.translate(x,ty+h/2); k.rotate(it.r*u); k.drawImage(im,-w/2,-h,w,h); k.restore();
   });
+  sdc.restore();
   // squiggle
   const qt=0; if(qt>0){ c.save(); c.translate(W*.70,H*.17); c.strokeStyle='#141414'; c.lineWidth=5; c.lineCap='round'; c.beginPath(); for(let x=0;x<=80*qt;x+=3){ const y=Math.sin(x*.22)*7+x*.05; x?c.lineTo(x,y):c.moveTo(x,y);} c.stroke(); c.restore(); }
   // his sticker edge (white) + hard black drop shadow live on their own layer, above the shows box but under the live photo
