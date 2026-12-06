@@ -415,9 +415,9 @@ function drawScene(p, pr){
     const st=SCENE.pop[0], t=clamp((p-st)/(SCENE.dur*1.6)); if(t<=0) return;   // both fan out together
     const g=outBack(t), e=clamp(t*1.4), ox=W/2, oy=fy+fh*.42;
     const im=STK[it.n]; if(!im||!im.complete||!im.naturalWidth) return;
-    const narrow=W<640, ar=im.naturalWidth/im.naturalHeight, h1=narrow? Math.min(H*.42, W*.56/ar) : Math.min(it.s*H, W*.34/ar), w1=h1*ar;   // phones: bigger, so they read beside him   // cap size so narrow (phone) screens still fit
+    const narrow=W<640, ar=im.naturalWidth/im.naturalHeight, h1=narrow? Math.min(H*.36, W*.52/ar) : Math.min(it.s*H, W*.34/ar), w1=h1*ar;   // phones: bigger, so they read beside him   // cap size so narrow (phone) screens still fit
     const cs=Math.abs(Math.cos(it.r)), sn=Math.abs(Math.sin(it.r)), hx=(w1*cs+h1*sn)/2, hy=(w1*sn+h1*cs)/2, m=Math.min(W,H)*.02;
-    const tx=narrow? (it.x<.5? W*.17 : W*.83) : clamp((it.x*W-hx-m)/Math.max(1,W-2*hx-2*m))*(W-2*hx-2*m)+hx+m, ty=clamp((it.y*H-hy-m)/Math.max(1,H-2*hy-2*m))*(H-2*hy-2*m)+hy+m;   // keep the whole sticker inside the window
+    const tx=narrow? (it.x<.5? W*.17 : W*.83) : clamp((it.x*W-hx-m)/Math.max(1,W-2*hx-2*m))*(W-2*hx-2*m)+hx+m, ty=narrow? H*BOX.top+h1/2+H*.01 : clamp((it.y*H-hy-m)/Math.max(1,H-2*hy-2*m))*(H-2*hy-2*m)+hy+m;   // keep the whole sticker inside the window
     const u=1-Math.pow(1-t,3), x=lerp(ox,tx,u), h=h1, w=h*ar;   // like a hand of cards: full size, slides out from behind him and tilts from the bottom
     c.save(); c.shadowColor='rgba(20,20,20,.45)'; c.shadowBlur=Math.max(8,h*.02); c.shadowOffsetX=h*.009; c.shadowOffsetY=h*.013;   // paper cut-out shadow
     c.translate(x,ty+h/2); c.rotate(it.r*u); c.drawImage(im,-w/2,-h,w,h); c.restore();
