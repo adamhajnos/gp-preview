@@ -174,7 +174,7 @@ html.phone{--scroll-length:250vh}html.phone .slab img{left:72%}html.phone .chapt
   html.phone .shows .row i{display:none}
   html.phone .shows .row b{grid-area:d;min-width:0;font-size:1.05em}
   html.phone .shows .row .v{grid-area:v;justify-self:end;text-align:right;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  html.phone .shows .row em{grid-area:c;align-self:center;opacity:.65;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  html.phone .shows .row em{grid-area:c;align-self:center;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   html.phone .shows .row .tix{grid-area:t;border:1px solid currentColor;border-radius:999px;padding:.35em .8em;font-size:.9em}
   html.phone .shows .row .tix::after{display:none}
 @media (prefers-reduced-motion:reduce){.cue i,.cue b::after{animation:none}}
@@ -276,20 +276,20 @@ function fitName(){   // phones: name stacks, both words as wide as the black bo
   document.documentElement.style.setProperty('--sb','5px'); document.documentElement.style.removeProperty('--sbw'); document.documentElement.style.removeProperty('--stackw'); document.documentElement.style.setProperty('--tear','0px'); document.documentElement.classList.remove('tear'); document.documentElement.style.removeProperty('--chpad'); document.documentElement.style.removeProperty('--chmar');
   if(!narrow){   // tablet/desktop: one locked composition (Adam's approved proportions), scaled as a unit
     const pw=hero.clientWidth, nameW=()=>{ const a=l1.querySelector('.w1').getBoundingClientRect(), b=l1.querySelector('.w2').getBoundingClientRect(); return b.right-a.left; };
-    const Wc=Math.min(pw*BOX_DESK.w, vh*0.97/0.863); COMP_W=Wc;            // shared width of name, box and shows box
+    const Wc=Math.min(pw*BOX_DESK.w, vh*0.97/0.888); COMP_W=Wc;            // shared width of name, box and shows box
     const fs=parseFloat(getComputedStyle(l1.parentElement).fontSize);
     const nfs=(fs*Wc/Math.max(1,nameW()))+'px'; titles.forEach(t=>t.style.fontSize=nfs);   // measure once, so the black name and its white copy get the exact same size
     const D=0.065*Wc; BOX_D=D+0.038*Wc;   // the black box is this much shorter than the original proportions
-    titles.forEach(t=>t.style.paddingTop=(Math.max(0,(vh-0.863*Wc)/2)+0.031*Wc+D/2)+'px');   // centre the composition vertically
+    titles.forEach(t=>t.style.paddingTop=(Math.max(0,(vh-0.888*Wc)/2)+0.031*Wc+D/2)+'px');   // centre the composition vertically
     BOX.w=Wc/pw;
-    const pinTop=document.querySelector('.pin').getBoundingClientRect().top, N=l1.getBoundingClientRect().bottom-pinTop, showsTop=N+0.455*Wc-D, SH=0.180*Wc;
+    const pinTop=document.querySelector('.pin').getBoundingClientRect().top, N=l1.getBoundingClientRect().bottom-pinTop, showsTop=N+0.455*Wc-D, SH=0.205*Wc;
     const G=0.03*Wc; SHOWS_GAP=G/vh;   // the gap under the black box matches the gap between the name and the box
     BOX.top=(N+G+0.011*Wc)/vh; BOX.h=(showsTop-G)/vh-BOX.top; SHOWS_FR=SH/vh;
     const pH=0.64*Wc; port.style.height=pH+'px';                          // middle Gerry: fixed size, head breaks into the name
     PDROP=((N-0.07*Wc+pH)-vh*(BOX.top+BOX.h))/vh;
-    document.documentElement.style.setProperty('--tear',(((vh-0.863*Wc)/2)+0.1257*Wc+15+D/2).toFixed(1)+'px'); document.documentElement.classList.add('tear'); TEARPX=((vh-0.863*Wc)/2)+0.1257*Wc+15+D/2; BOX_EXTRA=0;   // the opening black box runs on to the middle of the shows box (set to 0 for an equal gap above it)   // desktop: the torn edge of the next section rides up to cut through the middle of the shows box
+    document.documentElement.style.setProperty('--tear',(((vh-0.888*Wc)/2)+0.1382*Wc+15+D/2).toFixed(1)+'px'); document.documentElement.classList.add('tear'); TEARPX=((vh-0.888*Wc)/2)+0.1382*Wc+15+D/2; BOX_EXTRA=0;   // the opening black box runs on to the middle of the shows box (set to 0 for an equal gap above it)   // desktop: the torn edge of the next section rides up to cut through the middle of the shows box
     document.documentElement.style.setProperty('--sb',(0.0105*Wc).toFixed(1)+'px'); document.documentElement.style.setProperty('--stackw',(Wc+0.06*innerWidth).toFixed(1)+'px'); document.documentElement.style.setProperty('--sbw',(0.0058*Wc).toFixed(1)+'px');   // shows frame stroke, a touch lighter   // thick frame, same weight as the page panels below
-    [shows,showsG].forEach(el=>{ el.style.fontSize=(0.0155*Wc)+'px'; el.style.padding=(0.038*Wc)+'px '+(0.026*Wc)+'px '+(0.016*Wc)+'px'; el.style.gap=(0.007*Wc)+'px'; });
+    [shows,showsG].forEach(el=>{ el.style.fontSize=(0.0155*Wc)+'px'; el.style.padding=(0.038*Wc)+'px '+(0.026*Wc)+'px '+(0.016*Wc)+'px'; el.style.gap=(0.0145*Wc)+'px'; });
     { const sbot=vh*(BOX.top+BOX.h+SHOWS_GAP+SHOWS_FR); document.documentElement.style.setProperty('--chpad',(0.11*Wc).toFixed(0)+'px'); document.documentElement.style.setProperty('--chmar',(-Math.max(0,vh-sbot-4)).toFixed(0)+'px'); }   // fixed breathing room under the shows box, whatever the window height
     return; }
   BOX.w=Math.min(BOX_DESK.w, vh*0.55/hero.clientWidth);   // tall-but-wide windows: the whole phone stack becomes a centred column so it still fits the height
