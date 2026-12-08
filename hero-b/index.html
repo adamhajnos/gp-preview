@@ -282,7 +282,7 @@ function fitName(){   // phones: name stacks, both words as wide as the black bo
     const D=0.065*Wc; BOX_D=D+0.038*Wc;   // the black box is this much shorter than the original proportions
     titles.forEach(t=>t.style.paddingTop=(Math.max(0,(vh-0.863*Wc)/2)+0.031*Wc+D/2)+'px');   // centre the composition vertically
     BOX.w=Wc/pw;
-    const N=l1.getBoundingClientRect().bottom, showsTop=N+0.455*Wc-D, SH=0.180*Wc;
+    const pinTop=document.querySelector('.pin').getBoundingClientRect().top, N=l1.getBoundingClientRect().bottom-pinTop, showsTop=N+0.455*Wc-D, SH=0.180*Wc;
     const G=0.03*Wc; SHOWS_GAP=G/vh;   // the gap under the black box matches the gap between the name and the box
     BOX.top=(N+G+0.011*Wc)/vh; BOX.h=(showsTop-G)/vh-BOX.top; SHOWS_FR=SH/vh;
     const pH=0.64*Wc; port.style.height=pH+'px';                          // middle Gerry: fixed size, head breaks into the name
@@ -295,7 +295,7 @@ function fitName(){   // phones: name stacks, both words as wide as the black bo
   titles.forEach(t=>{ t.style.paddingTop='3.5vh'; const a=t.querySelector('.w1'), b=t.querySelector('.w2'); if(!a||!b) return;
     const fs=parseFloat(getComputedStyle(t).fontSize); t.style.fontSize=(fs*boxW/Math.max(1,b.getBoundingClientRect().width))+'px';
     a.style.fontSize=(b.getBoundingClientRect().width/Math.max(1,a.getBoundingClientRect().width))+'em'; });
-  const N=l1.getBoundingClientRect().bottom/vh;          // bottom of POTOKA, as a fraction of the screen
+  const N=(l1.getBoundingClientRect().bottom-document.querySelector('.pin').getBoundingClientRect().top)/vh;          // bottom of POTOKA, as a fraction of the screen
   SHOWS_FR=182/vh;                                         // phones: shows box is sized to its 4 two-line rows
   BOX.top=N+0.06; BOX.h=Math.max(0.2, Math.min(0.36, 1-BOX.top-0.03-SHOWS_FR-14/vh));   // black box fills what's left, so the shows box always ends inside the screen
   const B=BOX.top+BOX.h;
@@ -624,7 +624,7 @@ function render(p){
   portal.style.clipPath=`inset(-300vh -300vw ${Math.max(0,vh-(cy+ph/2))}px -300vw)`;
   // the green copy of the name only shows where the black box overlaps it
   const pinW=hero.clientWidth, L=(pinW-pw)/2, Tp=cy-ph/2+(PHONE?0:(1-clamp(k/0.08))*vh*0.03);
-  { const nr=l1.getBoundingClientRect(); NAME_COVERED = Tp<=nr.top-4 && L<=nr.left-4 && L+pw>=nr.right+4; }   // the wobble only starts once the white copy hides the black name completely
+  { const nr=l1.getBoundingClientRect(), pt0=document.querySelector('.pin').getBoundingClientRect().top; NAME_COVERED = Tp<=nr.top-pt0-4 && L<=nr.left-4 && L+pw>=nr.right+4; }   // the wobble only starts once the white copy hides the black name completely
   titleG.style.clipPath=`inset(${Math.max(0,Tp)}px ${Math.max(0,pinW-L-pw)}px ${Math.max(0,vh-Tp-ph)}px ${Math.max(0,L)}px)`;
 
   // name shrinks to a centred logo, paced by the scroll (after the box has finished opening)
