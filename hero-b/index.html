@@ -103,7 +103,7 @@ body{padding:0 var(--frame)}
 @keyframes cue{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 
 /* ============ NEXT SECTION: chapter tiles ============ */
-.chapters{background:var(--ink);padding:10vh 0 14vh;margin:0 calc(var(--frame)*-1)}   /* full-bleed: no side margins */
+.chapters{background:var(--ink);padding:10vh 0 4vh;margin:0 calc(var(--frame)*-1)}   /* full-bleed: no side margins */
 .chapters{position:relative;background:linear-gradient(transparent 44px,var(--ink) 44px);padding-top:calc(5vh + 46px)}   /* the tear starts below the hero, never on top of it */
 .chapters{overflow:clip}   /* the Gerry photos can overhang their panels; never let that widen the page on phones */
 .chapters::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2C60%20L0.0%2C22.2%20L27.8%2C25.3%20L60.2%2C24.3%20L92.2%2C11.5%20L113.5%2C28.0%20L139.1%2C27.2%20L152.1%2C19.4%20L168.3%2C20.8%20L192.1%2C11.2%20L207.6%2C16.0%20L239.4%2C24.8%20L253.6%2C25.3%20L267.2%2C22.1%20L280.6%2C11.0%20L311.4%2C14.8%20L326.8%2C28.7%20L357.6%2C16.2%20L390.5%2C20.7%20L416.8%2C14.7%20L449.2%2C23.4%20L482.2%2C27.1%20L499.6%2C17.5%20L513.9%2C13.6%20L525.8%2C16.4%20L550.3%2C11.1%20L576.6%2C17.1%20L594.3%2C25.7%20L615.9%2C16.7%20L637.6%2C23.7%20L649.3%2C28.6%20L660.2%2C24.5%20L690.4%2C11.3%20L719.2%2C17.6%20L743.2%2C11.2%20L754.7%2C14.3%20L787.4%2C14.5%20L815.5%2C27.7%20L847.9%2C17.2%20L866.7%2C20.4%20L895.2%2C12.9%20L923.1%2C25.4%20L953.6%2C11.7%20L986.2%2C12.6%20L1004.5%2C22.0%20L1036.4%2C17.1%20L1068.4%2C20.8%20L1086.2%2C16.7%20L1100.7%2C12.4%20L1114.6%2C23.4%20L1148.3%2C13.9%20L1159.9%2C28.8%20L1182.7%2C18.3%20L1198.7%2C21.7%20L1228.4%2C19.2%20L1248.7%2C12.0%20L1280.5%2C11.6%20L1302.5%2C26.1%20L1315.9%2C24.2%20L1348.6%2C22.3%20L1377.4%2C12.9%20L1398.0%2C13.7%20L1428.1%2C16.3%20L1440.0%2C29.0%20L1440%2C60%20Z%22%20fill%3D%22%23E9E4D6%22/%3E%3Cpath%20d%3D%22M0%2C60%20L0.0%2C30.3%20L27.8%2C34.2%20L60.2%2C30.0%20L92.2%2C17.5%20L113.5%2C35.4%20L139.1%2C33.1%20L152.1%2C24.2%20L168.3%2C26.2%20L192.1%2C15.1%20L207.6%2C21.3%20L239.4%2C33.7%20L253.6%2C34.1%20L267.2%2C28.9%20L280.6%2C17.0%20L311.4%2C19.8%20L326.8%2C32.2%20L357.6%2C20.8%20L390.5%2C28.4%20L416.8%2C22.9%20L449.2%2C28.6%20L482.2%2C34.8%20L499.6%2C25.2%20L513.9%2C20.8%20L525.8%2C23.4%20L550.3%2C18.6%20L576.6%2C22.3%20L594.3%2C33.0%20L615.9%2C21.4%20L637.6%2C29.6%20L649.3%2C36.2%20L660.2%2C31.6%20L690.4%2C16.1%20L719.2%2C26.3%20L743.2%2C18.1%20L754.7%2C20.7%20L787.4%2C17.6%20L815.5%2C34.0%20L847.9%2C21.7%20L866.7%2C27.5%20L895.2%2C18.7%20L923.1%2C33.3%20L953.6%2C18.5%20L986.2%2C20.4%20L1004.5%2C27.1%20L1036.4%2C24.0%20L1068.4%2C28.2%20L1086.2%2C24.7%20L1100.7%2C17.5%20L1114.6%2C31.5%20L1148.3%2C22.1%20L1159.9%2C35.9%20L1182.7%2C27.2%20L1198.7%2C30.4%20L1228.4%2C25.3%20L1248.7%2C18.2%20L1280.5%2C15.6%20L1302.5%2C34.1%20L1315.9%2C32.8%20L1348.6%2C28.2%20L1377.4%2C20.1%20L1398.0%2C21.0%20L1428.1%2C23.7%20L1440.0%2C33.0%20L1440%2C60%20Z%22%20fill%3D%22%23141414%22/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;pointer-events:none;z-index:2}   /* torn-paper top edge */
@@ -150,10 +150,11 @@ html.tear .chapters{background:var(--ink);padding-top:var(--chpad,7vh);margin-to
 @media (max-width:640px){.slab .pvbody{display:none}}
 @media (max-width:1000px){.slab .pvbody{right:36vw}.slab .clipsrow i{width:calc(88cqh*2/3)}}
 .slab .formpv{right:clamp(60px,8vw,140px);max-width:none;-webkit-mask-image:linear-gradient(90deg,#000 38%,transparent 74%);mask-image:linear-gradient(90deg,#000 38%,transparent 74%)}
-.formpv .ff{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.55em .7em;max-width:none}
+.formpv .ff{display:grid;grid-template-columns:repeat(6,1fr);gap:.55em .7em;max-width:none}
+.formpv .ff i{grid-column:span 3}.formpv .ff i.dt{grid-column:span 2}.formpv .ff i.cs{grid-column:span 4}
 .formpv .ff i{display:block;font-style:normal;font-weight:600;font-size:.82em;letter-spacing:.04em;color:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.5);padding:.55em .8em;background:rgba(255,255,255,.04)}
-.formpv .ff i.tall{grid-column:1/4;padding-bottom:1.6em}
-.formpv .ff em{grid-column:1/2;justify-self:start;font-style:normal;font-weight:800;font-size:.82em;letter-spacing:.14em;text-transform:uppercase;background:var(--c);color:var(--ink);padding:.6em 1.3em;-webkit-mask-image:linear-gradient(#000 40%,transparent)}
+.formpv .ff i.tall{grid-column:1/7;padding-bottom:1.6em}
+.formpv .ff em{grid-column:1/3;justify-self:start;font-style:normal;font-weight:800;font-size:.82em;letter-spacing:.14em;text-transform:uppercase;background:var(--c);color:var(--ink);padding:.6em 1.3em;-webkit-mask-image:linear-gradient(#000 40%,transparent)}
 .formpv .ff{-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
 .slab.pv.last:hover,.slab.pv.last:focus-visible{height:clamp(300px,46vh,440px)}
 .slab:hover,.slab:focus-visible{height:clamp(220px,36vh,380px)}
@@ -162,6 +163,22 @@ html.tear .chapters{background:var(--ink);padding-top:var(--chpad,7vh);margin-to
 .slab:focus-visible{outline:4px solid #fff;outline-offset:4px;z-index:3}
 @media (prefers-reduced-motion:reduce){.slab,.slab img{transition:none}}
 
+
+/* About + Book open in place: the icon is a plus that turns into a close mark */
+.slab.expand .ex svg{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.slab.expand.open .ex svg{transform:rotate(45deg)}
+.slab.expand{cursor:pointer}
+.slab.expand.open,.slab.expand.open:hover,.slab.expand.open:focus-visible{height:clamp(400px,62vh,580px)}
+.slab.expand.open.last,.slab.expand.open.last:hover{height:clamp(420px,66vh,600px)}
+.slab.expand.open .pvbody{opacity:1;transform:none;pointer-events:auto;display:block;-webkit-mask-image:none;mask-image:none;overflow:visible;bottom:auto}
+.slab.expand.open .formpv .ff,.slab.expand.open .formpv .ff em{-webkit-mask-image:none;mask-image:none}
+
+@media (max-width:640px){.slab.expand img{transition:opacity .3s}.slab.expand.open img{opacity:0}}
+
+/* while one panel is open, hovering the others doesn't grow them */
+.stack.nomo .slab,.stack.nomo .slab *{transition:none!important}
+.stack.hasopen .slab:not(.open):not(:last-child):hover,.stack.hasopen .slab:not(.open):not(:last-child):focus-visible{height:clamp(118px,19vh,200px)!important}
+.stack.hasopen .slab.last:not(.open):hover,.stack.hasopen .slab.last:not(.open):focus-visible{height:clamp(200px,34vh,340px)!important}
 /* phones: stack GERRY over POTOKA */
 .title i{font-style:normal}
 @media (min-width:641px){html.phone .slab .clipsrow i{opacity:1;transform:rotate(var(--tr,0deg))}}
@@ -219,8 +236,8 @@ html.phone{--scroll-length:250vh}html.phone .slab img{left:72%}html.phone .chapt
 <section class="chapters">
   <nav class="stack" aria-label="Explore Gerry's site">
         <a class="slab clips" href="https://www.youtube.com/@thegerrypotoka/shorts" target="_blank" rel="noopener" style="--c:#8A3FFC;--t:#C9A8FF;--r:.45deg"><span class="ph"><span class="cintro">See Gerry in action.<br>Start with these clips.</span><span class="clipsrow" aria-hidden="true"><i style="background-image:url(panels/clip1.webp);--tr:-1.5deg"></i><i style="background-image:url(panels/clip2.webp);--tr:1deg"></i><i style="background-image:url(panels/clip3.webp);--tr:-0.8deg"></i><i style="background-image:url(panels/clip4.webp);--tr:1.4deg"></i><i style="background-image:url(panels/clip5.webp);--tr:-1deg"></i><i style="background-image:url(panels/clip3.webp);--tr:.9deg"></i><i style="background-image:url(panels/clip1.webp);--tr:-1.2deg"></i><i style="background-image:url(panels/clip2.webp);--tr:.7deg"></i></span><img src="panels/gerry-mic.webp" alt="" loading="lazy" style="--x:86%;--h:560%"></span><span class="lab">Clips</span><span class="ex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-    <a class="slab pv fade" href="/about" style="--c:#FFFBF0;--r:-.35deg"><span class="ph"><span class="pvbody" aria-hidden="true"><b>Meet the guy.</b>Raleigh stand-up comedian. Middle school teacher by day, so he has survived every kind of heckler there is: twelve-year-olds. Observational, a little loud, and always on the side of the underdog. He tells jokes at clubs across the Southeast, hosts a podcast, and has one very strong opinion about Cookout breakfast. It all started in the teachers' lounge, where nobody ever asked him to stop, and where he first worked out that the funniest thing in the room is usually the truth, and then the story gets good when he finally walks on stage for the first time and</span><img src="panels/gerry-center.webp" alt="" loading="lazy" style="--x:86%;--h:285%"></span><span class="lab">About Gerry</span><span class="ex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-    <a class="slab pv last" href="/contact" style="--c:#B8F13B;--r:.5deg"><span class="ph"><span class="pvbody formpv" aria-hidden="true"><b>Bring Gerry to your room.</b><span class="ff"><i>Your name</i><i>Email</i><i>Date &amp; city</i><i class="tall">Tell him about the show…</i><em>Send it</em></span></span><img src="panels/gerry-flex.webp" alt="" loading="lazy" style="--x:85.4%;--h:265%"></span><span class="lab">Book Gerry</span><span class="ex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="slab pv fade expand" href="/about" role="button" aria-expanded="false" style="--c:#FFFBF0;--r:-.35deg"><span class="ph"><span class="pvbody" aria-hidden="true"><b>Meet the guy.</b>Raleigh stand-up comedian. Middle school teacher by day, so he has survived every kind of heckler there is: twelve-year-olds. Observational, a little loud, and always on the side of the underdog. He tells jokes at clubs across the Southeast, hosts a podcast, and has one very strong opinion about Cookout breakfast. It all started in the teachers' lounge, where nobody ever asked him to stop, and where he first worked out that the funniest thing in the room is usually the truth, and then the story gets good when he finally walks on stage for the first time and discovers that a room full of adults heckles exactly like a room full of twelve-year-olds, only with drinks. He has been chasing that feeling ever since.</span><img src="panels/gerry-center.webp" alt="" loading="lazy" style="--x:86%;--h:285%"></span><span class="lab">About Gerry</span><span class="ex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span></a>
+    <a class="slab pv last expand" href="/contact" role="button" aria-expanded="false" style="--c:#B8F13B;--r:.5deg"><span class="ph"><span class="pvbody formpv" aria-hidden="true"><b>Bring Gerry to your room.</b><span class="ff"><i>Your name</i><i>Email</i><i class="dt">Date</i><i class="cs">City, State</i><i class="tall">Tell him about the show…</i><em>Send it</em></span></span><img src="panels/gerry-flex.webp" alt="" loading="lazy" style="--x:85.4%;--h:265%"></span><span class="lab">Book Gerry</span><span class="ex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span></a>
   </nav>
 </section>
 
@@ -696,6 +713,39 @@ else requestAnimationFrame(loop);
   requestAnimationFrame(tick); })();
 </script>
 <!-- EDIT ME: your cut-out image. Replace the data URI below with any transparent PNG/WebP (data: URI or hosted path). -->
-<script>document.getElementById('figure').src = "stickers/center-gerry.webp";</script>
+<script>document.getElementById('figure').src = "stickers/center-gerry.webp";
+document.querySelectorAll('.slab.expand').forEach(el=>{
+  const toggle=e=>{ if(e.target.closest('.pvbody') && el.classList.contains('open')) { e.preventDefault(); return; } e.preventDefault(); const o=el.classList.toggle('open'); el.setAttribute('aria-expanded',o); if(o) document.querySelectorAll('.slab.expand.open').forEach(x=>{ if(x!==el){ x.classList.remove('open'); x.setAttribute('aria-expanded','false'); } }); document.querySelector('.stack').classList.toggle('hasopen',!!document.querySelector('.slab.expand.open')); clearGerry(); pinFooter(); };
+  el.addEventListener('click',toggle);
+  el.addEventListener('keydown',e=>{ if(e.key===' '){ toggle(e); } });
+});
+// keep the opened text clear of Gerry: its right edge stops where his photo begins, and the panel grows to fit the text
+function clearGerry(){ document.querySelectorAll('.slab.expand').forEach(el=>{
+  const pv=el.querySelector('.pvbody'), im=el.querySelector('img'), ph=el.querySelector('.ph'); if(!pv||!im||!ph) return;
+  const isOpen=el.classList.contains('open');
+  if(!isOpen){ el.style.height=''; }
+  // same inset closed and open, so the words never re-wrap or jump when the panel opens
+  const left=el.classList.contains('open')||innerWidth>640 ? im.offsetLeft-im.offsetWidth/2 : null;
+  if(innerWidth<=640) pv.style.right=isOpen? '16px' : ''; else if(left!==null) pv.style.right=Math.max(14, ph.clientWidth-left+18)+'px'; else pv.style.right='';
+  if(!isOpen) return;
+  el.style.height=Math.max(300, ph.offsetTop+pv.offsetTop+pv.scrollHeight+34)+'px'; }); }
+clearGerry(); addEventListener('resize',clearGerry); document.querySelectorAll('.slab img').forEach(i=>i.addEventListener('load',clearGerry));
+
+
+// pin the footer: a spacer under the panels holds exactly the room any open/hovered panel could take, and shrinks as one grows
+const stackEl=document.querySelector('.stack'); const pinSp=document.createElement('div'); pinSp.setAttribute('aria-hidden','true'); pinSp.style.cssText='height:0'; stackEl.after(pinSp);   // beside the stack, not inside it, so Book Gerry stays the stack's last child
+let PIN_R=0, PIN_CLOSED=0;
+const natH=()=>stackEl.offsetHeight;
+function measurePin(){
+  if(stackEl.querySelector('.slab.open')) return;   // measure only when everything is closed
+  stackEl.style.setProperty('--nomo','1'); stackEl.classList.add('nomo'); pinSp.style.height='0px';
+  PIN_CLOSED=natH(); let g=0;
+  stackEl.querySelectorAll('.slab.expand').forEach(el=>{ el.classList.add('open'); clearGerry(); g=Math.max(g,natH()-PIN_CLOSED); el.classList.remove('open'); clearGerry(); });
+  PIN_R=0; /* footer rides right under the panels; to pin it instead use Math.max(g,0.3*innerHeight) */ stackEl.classList.remove('nomo'); pinFooter();
+}
+function pinFooter(){ if(!PIN_R) return; pinSp.style.height=Math.max(0,PIN_R-(natH()-PIN_CLOSED))+'px'; }
+new ResizeObserver(()=>pinFooter()).observe(stackEl);
+addEventListener('resize',()=>{ setTimeout(measurePin,50); }); addEventListener('load',()=>setTimeout(measurePin,300)); setTimeout(measurePin,600);
+</script>
 </body>
 </html>
