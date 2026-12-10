@@ -315,6 +315,9 @@ html:not(.tear) .chapters>*{position:relative;z-index:1}
 .slw:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
 .slab.sh .ph-note{display:block;margin-top:.9em}
 @media (max-width:640px){.slw{max-height:56vh;padding-right:8px}}
+/* Follow tiles: hover/focus/tap fill lilac with ink icon + text (the dark tile fill was overriding the hover fill, leaving ink on ink) */
+.slab.fo .soc2 a:hover,.slab.fo .soc2 a:focus-visible,.slab.fo .soc2 a:active{background:#C9A8FF;color:var(--ink)}
+.slab.fo .soc2 a:focus-visible{outline:3px solid #C9A8FF;outline-offset:3px}
 </style>
 </head>
 <body>
