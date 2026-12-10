@@ -149,6 +149,10 @@ html.tear .chapters{background:var(--ink);padding-top:var(--chpad,7vh);margin-to
 .slab .pvbody b{display:block;margin-bottom:.6em;color:var(--t,var(--c));font:800 clamp(13px,1.25vw,20px)/1.25 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .slab .pvbody{position:absolute;left:clamp(14px,1.8vw,30px);right:clamp(150px,19vw,300px);top:calc(1.25*clamp(34px,5.4vw,84px) - clamp(14px,1.8vw,28px) + 14px);max-width:46ch;color:#fff;font:600 clamp(14px,1.3vw,21px)/1.5 Inter,system-ui,sans-serif;opacity:0;transform:translateY(14px);transition:opacity .4s ease .08s,transform .5s cubic-bezier(.22,1,.36,1) .08s;pointer-events:none}
 .slab.fade .pvbody{bottom:clamp(10px,1.2vw,18px);overflow:hidden;max-width:58ch;-webkit-mask-image:linear-gradient(#000 38%,transparent 96%);mask-image:linear-gradient(#000 38%,transparent 96%)}   /* the bio trails off the page to tempt a click */
+/* Legibility pass (Dec 10, 2026): softer off-white, regular weight, bigger type, more leading. Delete these 3 lines to revert. */
+.slab.fade .pvbody{color:#EAEAEA;font-weight:400;font-size:clamp(17px,1.3vw,20px);line-height:1.65;max-width:62ch;letter-spacing:.005em}
+@media (min-width:1024px){.slab.fade .pvbody{font-size:clamp(18px,1.3vw,20px)}}
+@media (prefers-reduced-motion:reduce){.slab .pvbody{transition:none}}
 .slab:hover .pvbody,.slab:focus-visible .pvbody{opacity:1;transform:none}
 .slab.pv:not(.last) img{height:calc(2.85*(clamp(118px,19vh,200px) - clamp(14px,1.8vw,28px)))}
 .slab.pv.last img{height:calc(2.65*(clamp(200px,34vh,340px) - clamp(14px,1.8vw,28px) - clamp(12px,1.6vw,26px)))}
