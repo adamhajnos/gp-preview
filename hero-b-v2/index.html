@@ -298,6 +298,12 @@ html.phone .shows .row{min-height:44px}   /* 3 rows: each one is a full tap targ
 .stack>.slab.static .ph{margin-bottom:clamp(12px,1.6vw,26px)}
 .stack>.slab+.slab{margin-top:-4px}
 @media (min-width:641px){.slab.fo .ph{min-height:calc(2.55*(clamp(118px,19vh,200px) - clamp(14px,1.8vw,28px)))}}   /* heads matched: strong Gerry is scaled so his head equals stand-up Gerry's */
+/* dark paper texture: the purple scene's texture, re-toned to near-black (panels/dark-tex.webp, ~37KB) */
+:root{--ink-tex:url(panels/dark-tex.webp)}
+.panel,.site-foot,.slab .ph,html.tear .chapters{background-color:var(--ink);background-image:var(--ink-tex);background-size:700px auto}
+html:not(.tear) .chapters::after{content:"";position:absolute;left:0;right:0;top:44px;bottom:0;background:var(--ink) var(--ink-tex) 0 0/700px auto;z-index:0;pointer-events:none}
+html:not(.tear) .chapters>*{position:relative;z-index:1}
+.slab.fo .soc2 a{background:rgba(20,20,20,.85)}
 </style>
 </head>
 <body>
