@@ -318,6 +318,8 @@ html:not(.tear) .chapters>*{position:relative;z-index:1}
 /* Follow tiles: hover/focus/tap fill lilac with ink icon + text (the dark tile fill was overriding the hover fill, leaving ink on ink) */
 .slab.fo .soc2 a:hover,.slab.fo .soc2 a:focus-visible,.slab.fo .soc2 a:active{background:#C9A8FF;color:var(--ink)}
 .slab.fo .soc2 a:focus-visible{outline:3px solid #C9A8FF;outline-offset:3px}
+/* Shows open with too little room beside the photo: hide him */
+.slab.sh.tight img{visibility:hidden}
 </style>
 </head>
 <body>
@@ -849,7 +851,10 @@ function clearGerry(){ document.querySelectorAll('.slab.expand').forEach(el=>{
   if(!isOpen){ el.style.height=''; }
   // same inset closed and open, so the words never re-wrap or jump when the panel opens
   const left=!im ? Math.max(0,ph.clientWidth-14) : (el.classList.contains('open')||innerWidth>640 ? im.offsetLeft-im.offsetWidth/2 : null);   // no photo (Shows): the list runs full width
-  if(innerWidth<=640) pv.style.right=isOpen? '16px' : ''; else if(left!==null) pv.style.right=Math.max(14, ph.clientWidth-left+18)+'px'; else pv.style.right='';
+  // Shows open on a mid-size screen: not enough room beside the photo, so hide him and let the list run full width
+  const tight=isOpen && el.classList.contains('sh') && innerWidth>640 && left!==null && (left-18) < 560;
+  el.classList.toggle('tight',tight);
+  if(innerWidth<=640 || tight) pv.style.right=isOpen? '16px' : ''; else if(left!==null) pv.style.right=Math.max(14, ph.clientWidth-left+18)+'px'; else pv.style.right='';
   if(!isOpen) return;
   el.style.height=Math.max(300, ph.offsetTop+pv.offsetTop+pv.scrollHeight+34)+'px'; }); }
 clearGerry(); addEventListener('resize',clearGerry); document.querySelectorAll('.slab img').forEach(i=>i.addEventListener('load',clearGerry));
