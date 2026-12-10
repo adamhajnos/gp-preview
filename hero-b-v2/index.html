@@ -319,10 +319,14 @@ html:not(.tear) .chapters>*{position:relative;z-index:1}
 .slab.fo .soc2 a:hover,.slab.fo .soc2 a:focus-visible,.slab.fo .soc2 a:active{background:#C9A8FF;color:var(--ink)}
 .slab.fo .soc2 a:focus-visible{outline:3px solid #C9A8FF;outline-offset:3px}
 /* Shows open with too little room beside the photo: hide him */
-.slab.sh.tight img{visibility:hidden}
+.slab.sh.tight.open img{visibility:hidden}
+.slab.sh.tight:not(.open) .pvbody{visibility:hidden!important}
 /* card titles boil like the hero name while the card has attention (hovered, focused or open); the box itself stays clean */
 .slab .lab .lt{display:inline-block}
 .slab.att .lab .lt{filter:url(#squigL)}
+/* Follow tiles: drop the @handle when a tile gets too narrow for it */
+.slab.static .soc2{container-type:inline-size}
+@container (max-width:400px){.slab.static .soc2 a em{display:none}.slab.static .soc2 a{letter-spacing:.03em}}
 </style>
 </head>
 <body>
@@ -863,9 +867,17 @@ function clearGerry(){ document.querySelectorAll('.slab.expand').forEach(el=>{
   // same inset closed and open, so the words never re-wrap or jump when the panel opens
   const left=!im ? Math.max(0,ph.clientWidth-14) : (el.classList.contains('open')||innerWidth>640 ? im.offsetLeft-im.offsetWidth/2 : null);   // no photo (Shows): the list runs full width
   // Shows open on a mid-size screen: not enough room beside the photo, so hide him and let the list run full width
-  const tight=isOpen && el.classList.contains('sh') && innerWidth>640 && left!==null && (left-18) < 560;
+  const tight=el.classList.contains('sh') && innerWidth>640 && left!==null && (left-18) < 560;   // closed: no list peek on hover; open: photo hides
   el.classList.toggle('tight',tight);
-  if(innerWidth<=640 || tight) pv.style.right=isOpen? '16px' : ''; else if(left!==null) pv.style.right=Math.max(14, ph.clientWidth-left+18)+'px'; else pv.style.right='';
+  if(innerWidth<=640 || (tight && isOpen)) pv.style.right=isOpen? '16px' : ''; else if(left!==null) pv.style.right=Math.max(14, ph.clientWidth-left+18)+'px'; else pv.style.right='';
+  // About: the bio wraps around Gerry and runs full width once it's past him (a floated spacer the size of his photo)
+  let sp=pv.querySelector(':scope > .wrapsp');
+  if(el.classList.contains('fade') && im && innerWidth>640 && left!==null){
+    if(!sp){ sp=document.createElement('span'); sp.className='wrapsp'; sp.setAttribute('aria-hidden','true'); pv.prepend(sp); }
+    pv.style.right='14px';
+    const pvR=pv.offsetLeft+pv.offsetWidth, w=Math.max(0, pvR-(left-18)), h=Math.max(0, im.offsetTop+im.offsetHeight-pv.offsetTop+8);
+    sp.style.cssText='float:right;width:'+w+'px;height:'+h+'px';
+  } else if(sp){ sp.remove(); }
   if(!isOpen) return;
   el.style.height=Math.max(300, ph.offsetTop+pv.offsetTop+pv.scrollHeight+34)+'px'; }); }
 clearGerry(); addEventListener('resize',clearGerry); document.querySelectorAll('.slab img').forEach(i=>i.addEventListener('load',clearGerry));
