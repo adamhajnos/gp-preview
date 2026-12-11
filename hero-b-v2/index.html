@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gerry Potoka – Homepage hero (preview)</title>
 <meta name="robots" content="noindex">
+<link rel="preload" as="image" href="stickers/center-gerry.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============ EDIT ME: theme ============ */
@@ -327,6 +329,13 @@ html:not(.tear) .chapters>*{position:relative;z-index:1}
 /* Follow tiles: drop the @handle when a tile gets too narrow for it */
 .slab.static .soc2{container-type:inline-size}
 @container (max-width:400px){.slab.static .soc2 a em{display:none}.slab.static .soc2 a{letter-spacing:.03em}}
+/* proof note: photos are placeholders (remove before launch) */
+.proof-note{position:fixed;left:12px;bottom:12px;z-index:9999;max-width:min(360px,calc(100vw - 24px));display:flex;align-items:flex-start;gap:10px;
+  background:var(--ink);color:var(--bg);border:2px solid var(--lime);padding:10px 12px;font:400 16px/1.45 'Inter',system-ui,sans-serif;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.proof-note b{color:var(--lime);font-weight:700}
+.proof-note button{flex:none;background:none;border:0;color:var(--bg);font:700 20px/1 'Inter',sans-serif;cursor:pointer;padding:0 2px;min-width:24px;min-height:24px}
+.proof-note button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.proof-note[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -908,5 +917,6 @@ slabs.forEach(s=>{s.addEventListener('mouseenter',()=>{hov=s;pick()});s.addEvent
 const sz=()=>{const l=document.querySelector('.slab .lab');const fs=parseFloat(getComputedStyle(l).fontSize)||60;D.setAttribute('scale',(fs*0.045).toFixed(1));T.setAttribute('baseFrequency',(2.2/fs).toFixed(4));};sz();addEventListener('resize',sz);
 function tick(t){requestAnimationFrame(tick);if(t-last<120||!document.querySelector('.slab.att'))return;last=t;i=(i+1)%SEEDS.length;T.setAttribute('seed',SEEDS[i]);}
 requestAnimationFrame(tick);pick();})();</script>
+<aside class="proof-note" id="proof-note" role="note" aria-label="Preview note"><span><b>Preview note:</b> photos are placeholders. Final photos will replace them.</span><button type="button" aria-label="Hide preview note" onclick="this.parentNode.hidden=true">&times;</button></aside>
 </body>
 </html>

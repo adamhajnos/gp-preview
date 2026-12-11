@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gerry Potoka – Homepage hero (preview)</title>
 <meta name="robots" content="noindex">
+<link rel="preload" as="image" href="stickers/center-gerry.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============ EDIT ME: theme ============ */
@@ -206,10 +208,139 @@ html.phone{--scroll-length:250vh}html.phone .slab img{left:72%}html.phone .chapt
   html.phone .shows .row .tix{grid-area:t;border:1px solid currentColor;border-radius:999px;padding:.35em .8em;font-size:.9em}
   html.phone .shows .row .tix::after{display:none}
 @media (prefers-reduced-motion:reduce){.cue i,.cue b::after{animation:none}}
+
+/* ===== Dec 10, 2026 layout update: Shows / About / Follow / Contact slabs, no booking form ===== */
+.shows .hd a{color:inherit;text-decoration:none}
+html.phone .shows .row{min-height:44px}   /* 3 rows: each one is a full tap target on phones */
+.slab.x{cursor:pointer}
+.slab.x .pvbody{max-width:none;color:#EAEAEA;font-weight:400;font-size:clamp(16px,1.2vw,19px);line-height:1.6;visibility:hidden}
+.slab.x:hover .pvbody,.slab.x.open .pvbody{visibility:visible}
+.slab.x .ex{border:0;padding:0;margin:0;color:#141414;cursor:pointer;font:inherit}
+.slab.x .ex:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.slab.x .ex svg{transition:transform .4s cubic-bezier(.22,1,.36,1)}.slab.x.open .ex svg{transform:rotate(45deg)}
+.slab.ct{background:var(--ink);box-shadow:inset 0 0 0 6px var(--c),0 -6px 18px rgba(0,0,0,.35)}
+.sl{list-style:none;margin:.4em 0 0;padding:0}
+.sl li{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1fr) 9.5em;align-items:center;gap:1.2em;padding:.75em 0;border-bottom:1px solid #333}
+.sl .d b{display:inline;margin:0 .5em 0 0;font:400 1.9em/1 Anton,Impact,sans-serif;letter-spacing:0;color:var(--lime)}
+.sl .d small{font:700 .7em/1 Inter,sans-serif;letter-spacing:.14em;color:#9A9A9A}
+.sl .c{font-weight:700;font-size:.85em;letter-spacing:.12em;text-transform:uppercase}
+.sl .tk{display:grid;place-items:center;min-height:48px;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:800;font-size:.8em;letter-spacing:.14em;text-transform:uppercase}
+.sl .tk:hover,.sl .tk:focus-visible{background:#fff}
+.sl .tk.off{background:none;border:2px solid #555;color:#9A9A9A}
+.sl li.so .d b{color:#6E6E6E}
+.ph-note{display:block;margin-top:.9em;font-size:.8em;color:#9A9A9A}
+.soc2{display:flex;flex-wrap:wrap;gap:.8em;margin-top:1em}
+.soc2 a{display:flex;align-items:center;gap:.7em;min-height:56px;padding:0 1em;border:2px solid #C9A8FF;color:#C9A8FF;text-decoration:none;font-weight:800;font-size:.8em;letter-spacing:.12em;text-transform:uppercase}
+.soc2 a svg{width:24px;height:24px;flex:none}
+.soc2 a em{display:block;font-style:normal;font-weight:400;letter-spacing:0;text-transform:none;color:#EAEAEA}
+.soc2 a:hover,.soc2 a:focus-visible{background:#C9A8FF;color:var(--ink)}.soc2 a:hover em,.soc2 a:focus-visible em{color:var(--ink)}
+.slab.ct .mail{display:inline-block;margin-top:.6em;font:400 clamp(22px,2.7vw,40px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--lime);text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:3px;overflow-wrap:anywhere}
+@media (max-width:640px){
+  .sl li{grid-template-columns:58px minmax(0,1fr);grid-template-areas:"d v" "d c" "t t";gap:.2em 14px;padding:1em 0}
+  .sl .d{grid-area:d;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--lime);padding:6px 0;text-align:center}
+  .sl li.so .d{border-color:#6E6E6E}
+  .sl .d b{margin:0;font-size:1.7em}
+  .sl .vn{grid-area:v;font-weight:700}.sl .c{grid-area:c;color:#B3B3B3}.sl .tk{grid-area:t;margin-top:.6em}
+  .soc2{flex-direction:column}
+  .slab.ct .mail{display:grid;place-items:center;min-height:56px;background:var(--lime);color:var(--ink);text-decoration:none;font:800 16px/1.2 Inter,sans-serif;text-transform:none}
+  .site-foot .soc a{width:44px;height:44px}
+}
+
+/* Follow Gerry: always open, no toggle. Icons sit above their labels. */
+.slab.static,.slab.static:hover,.slab.static:focus-visible,.stack.hasopen .slab.static:not(.open):not(:last-child):hover{height:auto!important;cursor:default}
+.slab.static .lab{margin:0;font-weight:400}
+.slab.static .ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;display:block;margin:clamp(14px,1.8vw,28px) clamp(12px,1.6vw,26px) 0}
+.slab.static .pvbody{position:relative;left:auto;right:auto;top:auto;bottom:auto;display:block!important;opacity:1;transform:none;visibility:visible;pointer-events:auto;max-width:none;color:#EAEAEA;font-weight:400;font-size:clamp(16px,1.2vw,19px);line-height:1.6;
+  padding:calc(1.25*clamp(34px,5.4vw,84px) - clamp(14px,1.8vw,28px) + 14px) clamp(170px,22vw,320px) clamp(18px,2vw,30px) clamp(14px,1.8vw,30px)}
+.slab.static .soc2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em;max-width:450px}
+.slab.fo .soc2 a{background:var(--ink)}
+.slab.static .soc2 a{flex-direction:column;justify-content:center;gap:.55em;min-height:auto;padding:1em .6em;text-align:center}
+.slab.static .soc2 a svg{width:clamp(36px,3.4vw,48px);height:clamp(36px,3.4vw,48px)}
+@media (max-width:640px){
+  .slab.static img{display:none}
+  .slab.static .pvbody{padding-right:clamp(14px,1.8vw,30px)}
+  .slab.static .soc2{gap:.5em}
+  .slab.static .soc2 a{font-size:.7em;letter-spacing:.08em;padding:.9em .3em}
+  .slab.static .soc2 a em{font-size:.95em}
+}
+.slab.ct.static .ph{min-height:clamp(190px,30vh,300px);margin-bottom:clamp(12px,1.6vw,26px)}
+.slab.ct.static .pvbody b{margin-bottom:.4em}
+@media (max-width:640px){.slab.ct.static .ph{min-height:0}}
+.site-foot .foot-mail{gap:.55em;text-transform:none;letter-spacing:.04em;font-size:1.1em;display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:641px){
+  .sl li{grid-template-columns:6.5em minmax(0,1fr) 9em;grid-template-areas:"d v t" "d c t";row-gap:.15em}
+  .sl .d{grid-area:d;white-space:nowrap}.sl .d small{display:block;margin-top:.35em}
+  .sl .vn{grid-area:v;font-weight:700;font-size:1.05em}.sl .c{grid-area:c;color:#B3B3B3}.sl .tk{grid-area:t}
+}
+.site-foot{align-items:center}
+@media (max-width:640px){.slab.static .soc2 a em{display:none}}
+/* Strong Gerry on Follow: bigger, feet fade into the black panel */
+.slab.fo .ph{clip-path:inset(-30vw 0 0 0)}
+.slab.fo img.strong{height:calc(3.5*(clamp(118px,19vh,200px) - clamp(14px,1.8vw,28px)))!important;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 58%,transparent 90%);mask-image:linear-gradient(#000 58%,transparent 90%)}
+.slab.fo .pvbody{z-index:2}
+/* panels sit like a loose stack of cards: tiny offsets, slight tilt */
+@media (min-width:641px){
+  .stack>.slab:nth-child(1){margin-right:1%}
+  .stack>.slab:nth-child(2){margin-left:1.2%}
+  .stack>.slab:nth-child(3){margin-left:.4%;margin-right:.6%}
+}
+@media (max-width:640px){
+  .stack>.slab:nth-child(1){margin-right:1.5%}
+  .stack>.slab:nth-child(2){margin-left:1.5%}
+  .stack>.slab:nth-child(3){margin-left:.5%;margin-right:1%}
+  .slab.static img.strong{display:block;left:72%!important;-webkit-mask-image:linear-gradient(#000 45%,transparent 80%);mask-image:linear-gradient(#000 45%,transparent 80%)}
+  .slab.fo .pvbody{padding-top:calc(2.25*(clamp(118px,19vh,200px) - clamp(14px,1.8vw,28px)))}
+  .slab.fo .soc2 a{background:var(--ink)}
+}
+/* Stand-up Gerry on Shows: bigger, feet fade into the black panel */
+.slab.sh .ph{clip-path:inset(-16vw 0 0 0)}
+.slab.sh img{height:calc(3.7*(clamp(118px,19vh,200px) - clamp(14px,1.8vw,28px)))!important;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
+/* every card keeps its full frame, bottom edge included, and the next card only just overlaps it */
+.stack>.slab:not(.static) .ph{bottom:clamp(12px,1.6vw,26px)}
+.stack>.slab.static .ph{margin-bottom:clamp(12px,1.6vw,26px)}
+.stack>.slab+.slab{margin-top:-4px}
+@media (min-width:641px){.slab.fo .ph{min-height:calc(2.55*(clamp(118px,19vh,200px) - clamp(14px,1.8vw,28px)))}}   /* heads matched: strong Gerry is scaled so his head equals stand-up Gerry's */
+/* dark paper texture: the purple scene's texture, re-toned to near-black: fibres and speckle kept, blotches flattened, seamless 1400px tile (panels/dark-tex.webp) */
+:root{--ink-tex:url(panels/dark-tex.webp)}
+.panel,.site-foot,.slab .ph,html.tear .chapters{background-color:var(--ink);background-image:var(--ink-tex);background-size:1400px auto}
+html:not(.tear) .chapters::after{content:"";position:absolute;left:0;right:0;top:44px;bottom:0;background:var(--ink) var(--ink-tex) 0 0/1400px auto;z-index:0;pointer-events:none}
+html:not(.tear) .chapters>*{position:relative;z-index:1}
+.slab.fo .soc2 a{background:rgba(20,20,20,.85)}
+/* strong Gerry stays put on hover */
+.slab.fo img.strong,.slab.fo:hover img.strong,.slab.fo:focus-within img.strong{transform:none!important}
+/* Shows: long list scrolls inside the panel */
+.slw{max-height:clamp(300px,48vh,430px);overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;padding-right:12px;scrollbar-width:thin;scrollbar-color:var(--lime) #2a2a2a;-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),transparent);mask-image:linear-gradient(#000 calc(100% - 64px),transparent)}
+.slw.top{-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent)}
+.slw.end{-webkit-mask-image:none;mask-image:none}
+.slw.top.end{-webkit-mask-image:linear-gradient(transparent,#000 40px);mask-image:linear-gradient(transparent,#000 40px)}
+.slw::-webkit-scrollbar{width:8px}.slw::-webkit-scrollbar-track{background:#2a2a2a}.slw::-webkit-scrollbar-thumb{background:var(--lime)}
+.slw:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+.slab.sh .ph-note{display:block;margin-top:.9em}
+@media (max-width:640px){.slw{max-height:56vh;padding-right:8px}}
+/* Follow tiles: hover/focus/tap fill lilac with ink icon + text (the dark tile fill was overriding the hover fill, leaving ink on ink) */
+.slab.fo .soc2 a:hover,.slab.fo .soc2 a:focus-visible,.slab.fo .soc2 a:active{background:#C9A8FF;color:var(--ink)}
+.slab.fo .soc2 a:focus-visible{outline:3px solid #C9A8FF;outline-offset:3px}
+/* Shows open with too little room beside the photo: hide him */
+.slab.sh.tight.open img{visibility:hidden}
+.slab.sh.tight:not(.open) .pvbody{visibility:hidden!important}
+/* card titles boil like the hero name while the card has attention (hovered, focused or open); the box itself stays clean */
+.slab .lab .lt{display:inline-block}
+.slab.att .lab .lt{filter:url(#squigL)}
+/* Follow tiles: drop the @handle when a tile gets too narrow for it */
+.slab.static .soc2{container-type:inline-size}
+@container (max-width:400px){.slab.static .soc2 a em{display:none}.slab.static .soc2 a{letter-spacing:.03em}}
+/* proof note: photos are placeholders (remove before launch) */
+.proof-note{position:fixed;left:12px;bottom:12px;z-index:9999;max-width:min(360px,calc(100vw - 24px));display:flex;align-items:flex-start;gap:10px;
+  background:var(--ink);color:var(--bg);border:2px solid var(--lime);padding:10px 12px;font:400 16px/1.45 'Inter',system-ui,sans-serif;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.proof-note b{color:var(--lime);font-weight:700}
+.proof-note button{flex:none;background:none;border:0;color:var(--bg);font:700 20px/1 'Inter',sans-serif;cursor:pointer;padding:0 2px;min-width:24px;min-height:24px}
+.proof-note button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.proof-note[hidden]{display:none}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="squigL" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence id="squigLT" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" result="n"/><feDisplacementMap id="squigLD" in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="squig" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence id="squigT" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="n"/><feDisplacementMap id="squigD" in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0 1" result="ng"/><feComposite id="grainmix" in="ng" in2="SourceGraphic" operator="arithmetic" k1="0" k2="0" k3="1" k4="0" result="mix"/><feComposite in="mix" in2="SourceAlpha" operator="in"/></filter></svg>
 <div id="bgfull" style="position:fixed;inset:0;z-index:-1;opacity:0;pointer-events:none;background:#8A3FFC center/cover no-repeat"></div>
@@ -233,11 +364,10 @@ html.phone{--scroll-length:250vh}html.phone .slab img{left:72%}html.phone .chapt
     <p class="intro" id="intro" hidden></p>
 
     <div class="shows" id="shows">
-      <div class="hd"><span>Upcoming shows</span></div>
-      <div class="row"><div class="l"><b>12.05.26</b><em>Raleigh, NC</em><i></i></div><a href="#" class="v">The Pine Room<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      <div class="row"><div class="l"><b>12.12.26</b><em>Durham, NC</em><i></i></div><a href="#" class="v">Brick &amp; Mic<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      <div class="row"><div class="l"><b>01.09.27</b><em>Charlotte, NC</em><i></i></div><a href="#" class="v">The Back Booth<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      <div class="row"><div class="l"><b>01.23.27</b><em>Richmond, VA</em><i></i></div><a href="#" class="v">Late Shift Comedy<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      <div class="hd"><a href="#all-shows" class="allshows"><span>Upcoming shows</span></a></div>
+      <div class="row"><div class="l"><b>12.12.26</b><em>Durham, NC</em><i></i></div><a href="#" class="v" data-placeholder title="Ticket link to come"><span class="vn">Brick &amp; Mic</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      <div class="row"><div class="l"><b>01.09.27</b><em>Charlotte, NC</em><i></i></div><a href="#" class="v" data-placeholder title="Ticket link to come"><span class="vn">The Back Booth</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      <div class="row"><div class="l"><b>01.23.27</b><em>Richmond, VA</em><i></i></div><a href="#" class="v" data-placeholder title="Ticket link to come"><span class="vn">Late Shift Comedy</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </div>
 
     <div class="cue" id="cue" role="img" aria-label="Scroll down"><i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></b></i></div>
@@ -246,13 +376,13 @@ html.phone{--scroll-length:250vh}html.phone .slab img{left:72%}html.phone .chapt
 
 <section class="chapters">
   <nav class="stack" aria-label="Explore Gerry's site">
-        <a class="slab clips" href="https://www.youtube.com/@thegerrypotoka/shorts" target="_blank" rel="noopener" style="--c:#8A3FFC;--t:#C9A8FF;--r:.45deg"><span class="ph"><span class="cintro">See Gerry in action.<br>Start with these clips.</span><span class="clipsrow" aria-hidden="true"><i style="background-image:url(panels/clip1.webp);--tr:-1.5deg"></i><i style="background-image:url(panels/clip2.webp);--tr:1deg"></i><i style="background-image:url(panels/clip3.webp);--tr:-0.8deg"></i><i style="background-image:url(panels/clip4.webp);--tr:1.4deg"></i><i style="background-image:url(panels/clip5.webp);--tr:-1deg"></i><i style="background-image:url(panels/clip3.webp);--tr:.9deg"></i><i style="background-image:url(panels/clip1.webp);--tr:-1.2deg"></i><i style="background-image:url(panels/clip2.webp);--tr:.7deg"></i></span><img src="panels/gerry-mic.webp" alt="" loading="lazy" style="--x:86%;--h:560%"></span><span class="lab">Clips</span><span class="ex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-    <a class="slab pv fade expand" href="/about" role="button" aria-expanded="false" style="--c:#FFFBF0;--r:-.35deg"><span class="ph"><span class="pvbody" aria-hidden="true"><b>Meet the guy.</b>Gerry Potoka started stand-up comedy because being a public educator just isn’t quite entertaining enough. Transplanting from Richmond County, North Carolina to Raleigh, Gerry’s personal experiences and perspectives offer a unique portrayal of his day-to-day life, career, thoughts, and feelings. Gerry has performed up and down the east coast opening for comedians such as Josh Johnson, Joe Dombrowski, Zoltan Kaszas, Bo Johnson, Gaspare Randazzo, Katherine Blanford and others in addition to occasionally hosting for “The Teachers Lounge” Comedy Tour. He was also a finalist for 2025's North Carolina’s Funniest Person and co-hosts the “How To Survive the Classroom” podcast with Andrea Forcum and Molly Dugan. Gerry’s comedy is guaranteed to make you chortle (that is a smart people word for “laugh”).</span><img src="panels/gerry-center.webp" alt="" loading="lazy" style="--x:86%;--h:285%"></span><span class="lab">About Gerry</span><span class="ex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span></a>
-    <a class="slab pv last expand" href="/contact" role="button" aria-expanded="false" style="--c:#B8F13B;--r:.5deg"><span class="ph"><span class="pvbody formpv" aria-hidden="true"><b>Bring Gerry to your room.</b><span class="ff"><i>Your name</i><i>Email</i><i class="dt">Date</i><i class="cs">City, State</i><i class="tall">Tell him about the show…</i><em>Send it</em></span></span><img src="panels/gerry-flex.webp" alt="" loading="lazy" style="--x:85.4%;--h:265%"></span><span class="lab">Book Gerry</span><span class="ex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span></a>
+    <div class="slab pv expand x sh" id="all-shows" style="--c:#B8F13B;--r:.6deg"><span class="ph"><span class="pvbody"><div class="slw" tabindex="0" role="region" aria-label="Upcoming shows, scrollable list"><ul class="sl"><li><span class="d"><b>DEC 12</b><small>SAT</small></span><span class="c">Durham, NC</span><span class="vn">Brick &amp; Mic</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li><span class="d"><b>JAN 09</b><small>SAT</small></span><span class="c">Charlotte, NC</span><span class="vn">The Back Booth</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li><span class="d"><b>JAN 23</b><small>SAT</small></span><span class="c">Richmond, VA</span><span class="vn">Late Shift Comedy</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li><span class="d"><b>FEB 06</b><small>SAT</small></span><span class="c">Greensboro, NC</span><span class="vn">Sample Venue</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li class="so"><span class="d"><b>FEB 20</b><small>SAT</small></span><span class="c">Wilmington, NC</span><span class="vn">Sample Venue</span><span class="tk off">Sold out</span></li><li><span class="d"><b>MAR 05</b><small>FRI</small></span><span class="c">Raleigh, NC</span><span class="vn">Sample Venue</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li><span class="d"><b>MAR 13</b><small>SAT</small></span><span class="c">Asheville, NC</span><span class="vn">Sample Venue</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li><span class="d"><b>MAR 27</b><small>SAT</small></span><span class="c">Norfolk, VA</span><span class="vn">Sample Venue</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li><span class="d"><b>APR 09</b><small>FRI</small></span><span class="c">Charleston, SC</span><span class="vn">Sample Venue</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li><span class="d"><b>APR 17</b><small>SAT</small></span><span class="c">Columbia, SC</span><span class="vn">Sample Venue</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li class="so"><span class="d"><b>MAY 01</b><small>SAT</small></span><span class="c">Atlanta, GA</span><span class="vn">Sample Venue</span><span class="tk off">Sold out</span></li><li><span class="d"><b>MAY 15</b><small>SAT</small></span><span class="c">Knoxville, TN</span><span class="vn">Sample Venue</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li><span class="d"><b>MAY 29</b><small>SAT</small></span><span class="c">Nashville, TN</span><span class="vn">Sample Venue</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li><li><span class="d"><b>JUN 12</b><small>SAT</small></span><span class="c">Washington, DC</span><span class="vn">Sample Venue</span><a class="tk" href="#" data-placeholder title="Ticket link to come">Tickets ↗</a></li></ul></div><small class="ph-note">14 shows · scroll for more. Sample dates and venues; past shows drop off automatically.</small></span><img src="panels/gerry-mic.webp" alt="" loading="lazy" style="--x:86%;--h:285%"></span><span class="lab"><span class="lt">Shows</span></span><button class="ex" type="button" aria-expanded="false" aria-controls="all-shows" aria-label="Show all upcoming shows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <a class="slab pv fade expand" href="/about" role="button" aria-expanded="false" style="--c:#FFFBF0;--r:-.5deg"><span class="ph"><span class="pvbody" aria-hidden="true">Gerry Potoka started stand-up comedy because being a public educator just isn’t quite entertaining enough. Transplanting from Richmond County, North Carolina to Raleigh, Gerry’s personal experiences and perspectives offer a unique portrayal of his day-to-day life, career, thoughts, and feelings. Gerry has performed up and down the east coast opening for comedians such as Josh Johnson, Joe Dombrowski, Zoltan Kaszas, Bo Johnson, Gaspare Randazzo, Katherine Blanford and others in addition to occasionally hosting for “The Teachers Lounge” Comedy Tour. He was also a finalist for 2025's North Carolina’s Funniest Person and co-hosts the “How To Survive the Classroom” podcast with Andrea Forcum and Molly Dugan. Gerry’s comedy is guaranteed to make you chortle (that is a smart people word for “laugh”).</span><img src="panels/gerry-center.webp" alt="" loading="lazy" style="--x:86%;--h:285%"></span><span class="lab"><span class="lt">About Gerry</span></span><span class="ex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg></span></a>
+    <section class="slab pv fo static" id="follow" aria-labelledby="follow-h" style="--c:#8A3FFC;--t:#C9A8FF;--r:.4deg"><span class="ph"><span class="pvbody"><b>Clips, crowd work, chaos.</b><span class="soc2"><a href="https://www.instagram.com/thegerrypotoka/" target="_blank" rel="noopener" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram<em>@thegerrypotoka</em></span></a><a href="https://www.tiktok.com/@thegerrypotoka" target="_blank" rel="noopener" title="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg><span>TikTok<em>@thegerrypotoka</em></span></a><a href="https://www.youtube.com/@thegerrypotoka" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><span>YouTube<em>@thegerrypotoka</em></span></a></span></span><img class="strong" src="panels/gerry-flex.webp" alt="" loading="lazy" style="--x:86%"></span><h2 class="lab" id="follow-h"><span class="lt">Follow Gerry</span></h2></section>
   </nav>
 </section>
 
-<footer class="site-foot"><span>&copy; 2026 Gerry Potoka. All rights reserved.</span><nav class="soc" aria-label="Gerry on social media"><a href="#" aria-label="Instagram" title="Instagram (placeholder link, handle TBD)" data-placeholder><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a><a href="#" aria-label="TikTok" title="TikTok (placeholder link, handle TBD)" data-placeholder><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 4c.3 2.4 1.9 4 4.5 4.2"/></svg></a><a href="https://www.youtube.com/@thegerrypotoka" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10 9.4v5.2l4.6-2.6z" fill="currentColor"/></svg></a></nav><span>Designed by <a href="https://wellalignedstudio.com" target="_blank" rel="noopener">Well Aligned Studio</a></span></footer>
+<footer class="site-foot"><span>&copy; 2026 Gerry Potoka. All rights reserved.</span><a class="foot-mail" href="mailto:gpotokawrites@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>gpotokawrites@gmail.com</a><span>Designed by <a href="https://wellalignedstudio.com" target="_blank" rel="noopener">Well Aligned Studio</a></span></footer>
 
 <script>
 /* ============ EDIT ME: timeline ============
@@ -277,7 +407,7 @@ const SMOOTH = 0.12;                                         // 0 = frozen, 1 = 
 
 /* ============ engine ============ */
 const $ = id => document.getElementById(id);
-const shows=$('shows'); const showsG=shows.cloneNode(true); showsG.id='showsG'; showsG.classList.add('green'); showsG.setAttribute('aria-hidden','true'); shows.after(showsG);
+const shows=$('shows'); const showsG=shows.cloneNode(true); showsG.id='showsG'; showsG.classList.add('green'); showsG.setAttribute('aria-hidden','true'); shows.after(showsG); showsG.querySelectorAll('a').forEach(l=>l.tabIndex=-1);
 { const a=shows.querySelectorAll('.row'), b=showsG.querySelectorAll('.row'); a.forEach((el,i)=>{ el.addEventListener('mouseenter',()=>b[i].classList.add('hov')); el.addEventListener('mouseleave',()=>b[i].classList.remove('hov')); el.addEventListener('click',e=>{ const l=el.querySelector('a.v'); if(l&&e.target!==l&&!l.contains(e.target)) l.click(); }); }); }   // hovering anywhere on a row reveals the link-out arrow; the whole row is clickable
 const titleG=$('titleG'), hero=$('hero'), panel=$('panel'), l1=$('l1'), welcome=$('welcome'),
       portrait=$('portrait'), portal=$('portal'), intro=$('intro'), cue=$('cue');
@@ -520,6 +650,13 @@ const BURSTS=[   // dx,dy = offset from his head (fractions of page width / view
   {pts:makeBurst(14,.25,[.9,1.2],[.45,.7],[.28,.38]),   dx:.31,  dy:.16,  s:.36, d:.4},
 ];
 function pathBurst(c,pts,cx,cy,R){ c.beginPath(); pts.forEach(([a,l],i)=>{ const x=cx+Math.cos(a)*l*R, y=cy+Math.sin(a)*l*R; i?c.lineTo(x,y):c.moveTo(x,y); }); c.closePath(); }
+/* squigglevision for background bits (bursts, splatter): a stepped ~8 fps jitter, like the name's boil; off for reduced motion */
+const BOIL_STILL=matchMedia('(prefers-reduced-motion: reduce)');
+const boilF=()=>BOIL_STILL.matches? -1 : Math.floor(performance.now()/120)%4;
+const boilH=n=>{ const v=Math.sin(n*12.9898)*43758.5453; return v-Math.floor(v); };
+function pathBurstBoil(c,pts,cx,cy,R,k){ const f=boilF(); if(f<0) return pathBurst(c,pts,cx,cy,R); const amp=R*.022;
+  c.beginPath(); pts.forEach(([a,l],i)=>{ const jr=(boilH(k*97+i*7.3+f*31.1)-.5)*2*amp, ja=(boilH(k*53+i*3.1+f*17.7)-.5)*.035;
+    const x=cx+Math.cos(a+ja)*(l*R+jr), y=cy+Math.sin(a+ja)*(l*R+jr); i?c.lineTo(x,y):c.moveTo(x,y); }); c.closePath(); }
 function drawScene(p, pr){
   const c=cctx, W=cityW, H=cityH;
   const cr=cityCv.getBoundingClientRect(), fr=$('figure').getBoundingClientRect();
@@ -538,10 +675,10 @@ function drawScene(p, pr){
   if(bt>0){ const base=COMP_W? COMP_W*.46 : Math.min(W*.42,H*.62);
     for(let j=BURSTS.length-1;j>=0;j--){ const B=BURSTS[j], t=clamp((bt-B.d)/(1-B.d)); if(t<=0) continue;
       const g=outBack(t), R=base*B.s*Math.max(.02,g), cx=W/2+B.dx*W, cy=fy+fh*.42+B.dy*H, sh=Math.max(3,R*.018);
-      c.fillStyle='#B7A3FF'; pathBurst(c,B.pts,cx,cy,R); c.fill(); } }
+      c.fillStyle='#B7A3FF'; pathBurstBoil(c,B.pts,cx,cy,R,j+1); c.fill(); } }
   // lime splatter: loose dots scattered around the outside of the fan (behind the photos, never on them)
   { const stt=clamp((p-SCENE.pop[0]+.01)/(SCENE.dur*1.6)); if(stt>0){ const gg=outBack(stt); c.fillStyle='#B8F13B';
-    SPLAT.forEach(([x,y,r,d])=>{ const q=clamp((stt-d)/(1-d)); if(q<=0) return; const R=Math.max(.5,r*W*outBack(q)); c.beginPath(); c.arc(x*W,y*H,R,0,7); c.fill(); }); } }
+    SPLAT.forEach(([x,y,r,d])=>{ const q=clamp((stt-d)/(1-d)); if(q<=0) return; const R=Math.max(.5,r*W*outBack(q)), f=boilF(), si=x*131+y*71, jx=f<0?0:(boilH(si+f*7.7)-.5)*Math.max(1.2,R*.22), jy=f<0?0:(boilH(si*1.3+f*5.3)-.5)*Math.max(1.2,R*.22); c.beginPath(); c.ellipse(x*W+jx,y*H+jy,R*(f<0?1:.94+.12*boilH(si+f)),R*(f<0?1:.94+.12*boilH(si*2+f)),0,0,7); c.fill(); }); } }
   // sticker objects pop out from behind him (on phones they draw on a layer above the name)
   const sdc=$('sides').getContext('2d'); sdc.clearRect(0,0,W,H); sdc.save(); sdc.beginPath(); sdc.rect(pr.l,pr.t,pr.w,pr.h); sdc.clip();
   SCENE_ITEMS.forEach((it,i)=>{
@@ -726,18 +863,30 @@ else requestAnimationFrame(loop);
 <!-- EDIT ME: your cut-out image. Replace the data URI below with any transparent PNG/WebP (data: URI or hosted path). -->
 <script>document.getElementById('figure').src = "stickers/center-gerry.webp";
 document.querySelectorAll('.slab.expand').forEach(el=>{
-  const toggle=e=>{ if(e.target.closest('.pvbody') && el.classList.contains('open')) { e.preventDefault(); return; } e.preventDefault(); const o=el.classList.toggle('open'); el.setAttribute('aria-expanded',o); if(o) document.querySelectorAll('.slab.expand.open').forEach(x=>{ if(x!==el){ x.classList.remove('open'); x.setAttribute('aria-expanded','false'); } }); document.querySelector('.stack').classList.toggle('hasopen',!!document.querySelector('.slab.expand.open')); clearGerry(); pinFooter(); };
+  const toggle=e=>{ const ln=e.target.closest('a'); if(ln && ln!==el) return;   /* a real link inside a panel (tickets, socials, email) just works */
+    if(e.target.closest('.pvbody') && el.classList.contains('open')) { e.preventDefault(); return; } e.preventDefault(); const o=el.classList.toggle('open'); if(el.hasAttribute('role')) el.setAttribute('aria-expanded',o); el.querySelectorAll('.ex[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded',o)); if(o) document.querySelectorAll('.slab.expand.open').forEach(x=>{ if(x!==el){ x.classList.remove('open'); if(x.hasAttribute('role')) x.setAttribute('aria-expanded','false'); x.querySelectorAll('.ex[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false')); } }); document.querySelector('.stack').classList.toggle('hasopen',!!document.querySelector('.slab.expand.open')); clearGerry(); pinFooter(); };
   el.addEventListener('click',toggle);
-  el.addEventListener('keydown',e=>{ if(e.key===' '){ toggle(e); } });
+  el.addEventListener('keydown',e=>{ if(e.key===' ' && e.target===el){ toggle(e); } });
 });
 // keep the opened text clear of Gerry: its right edge stops where his photo begins, and the panel grows to fit the text
 function clearGerry(){ document.querySelectorAll('.slab.expand').forEach(el=>{
-  const pv=el.querySelector('.pvbody'), im=el.querySelector('img'), ph=el.querySelector('.ph'); if(!pv||!im||!ph) return;
+  const pv=el.querySelector('.pvbody'), im=el.querySelector('img'), ph=el.querySelector('.ph'); if(!pv||!ph) return;
   const isOpen=el.classList.contains('open');
   if(!isOpen){ el.style.height=''; }
   // same inset closed and open, so the words never re-wrap or jump when the panel opens
-  const left=el.classList.contains('open')||innerWidth>640 ? im.offsetLeft-im.offsetWidth/2 : null;
-  if(innerWidth<=640) pv.style.right=isOpen? '16px' : ''; else if(left!==null) pv.style.right=Math.max(14, ph.clientWidth-left+18)+'px'; else pv.style.right='';
+  const left=!im ? Math.max(0,ph.clientWidth-14) : (el.classList.contains('open')||innerWidth>640 ? im.offsetLeft-im.offsetWidth/2 : null);   // no photo (Shows): the list runs full width
+  // Shows open on a mid-size screen: not enough room beside the photo, so hide him and let the list run full width
+  const tight=el.classList.contains('sh') && innerWidth>640 && left!==null && (left-18) < 560;   // closed: no list peek on hover; open: photo hides
+  el.classList.toggle('tight',tight);
+  if(innerWidth<=640 || (tight && isOpen)) pv.style.right=isOpen? '16px' : ''; else if(left!==null) pv.style.right=Math.max(14, ph.clientWidth-left+18)+'px'; else pv.style.right='';
+  // About: the bio wraps around Gerry and runs full width once it's past him (a floated spacer the size of his photo)
+  let sp=pv.querySelector(':scope > .wrapsp');
+  if(el.classList.contains('fade') && im && innerWidth>640 && left!==null){
+    if(!sp){ sp=document.createElement('span'); sp.className='wrapsp'; sp.setAttribute('aria-hidden','true'); pv.prepend(sp); }
+    pv.style.right='14px';
+    const pvR=pv.offsetLeft+pv.offsetWidth, w=Math.max(0, pvR-(left-18)), h=Math.max(0, im.offsetTop+im.offsetHeight-pv.offsetTop+8);
+    sp.style.cssText='float:right;width:'+w+'px;height:'+h+'px';
+  } else if(sp){ sp.remove(); }
   if(!isOpen) return;
   el.style.height=Math.max(300, ph.offsetTop+pv.offsetTop+pv.scrollHeight+34)+'px'; }); }
 clearGerry(); addEventListener('resize',clearGerry); document.querySelectorAll('.slab img').forEach(i=>i.addEventListener('load',clearGerry));
@@ -757,6 +906,17 @@ function measurePin(){
 function pinFooter(){ if(!PIN_R) return; pinSp.style.height=Math.max(0,PIN_R-(natH()-PIN_CLOSED))+'px'; }
 new ResizeObserver(()=>pinFooter()).observe(stackEl);
 addEventListener('resize',()=>{ setTimeout(measurePin,50); }); addEventListener('load',()=>setTimeout(measurePin,300)); setTimeout(measurePin,600);
+// "Upcoming shows" in the hero jumps to the Shows panel and opens it
+document.querySelectorAll('a[href="#all-shows"]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const p=document.getElementById('all-shows'); if(!p.classList.contains('open')) p.querySelector('.ex').click(); p.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'}); }));
 </script>
+<script>document.querySelectorAll('.slw').forEach(w=>{const f=()=>{w.classList.toggle('end',w.scrollTop+w.clientHeight>=w.scrollHeight-4);w.classList.toggle('top',w.scrollTop>4);};w.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();});</script>
+<script>/* attention: open card, else hovered or focused; its title boils ~8 fps, sized like the hero name's boil */
+(()=>{const slabs=[...document.querySelectorAll('.stack>.slab')],T=document.getElementById('squigLT'),D=document.getElementById('squigLD'),still=matchMedia('(prefers-reduced-motion: reduce)');let hov=null,last=0,i=0;const SEEDS=[1,7,13,21];
+const pick=()=>{const a=slabs.find(s=>s.classList.contains('open'))||slabs.find(s=>s.matches(':focus-within'))||hov;slabs.forEach(s=>s.classList.toggle('att',s===a&&!still.matches));};
+slabs.forEach(s=>{s.addEventListener('mouseenter',()=>{hov=s;pick()});s.addEventListener('mouseleave',()=>{if(hov===s)hov=null;pick()});s.addEventListener('focusin',pick);s.addEventListener('focusout',()=>setTimeout(pick));new MutationObserver(pick).observe(s,{attributes:true,attributeFilter:['class']});});
+const sz=()=>{const l=document.querySelector('.slab .lab');const fs=parseFloat(getComputedStyle(l).fontSize)||60;D.setAttribute('scale',(fs*0.045).toFixed(1));T.setAttribute('baseFrequency',(2.2/fs).toFixed(4));};sz();addEventListener('resize',sz);
+function tick(t){requestAnimationFrame(tick);if(t-last<120||!document.querySelector('.slab.att'))return;last=t;i=(i+1)%SEEDS.length;T.setAttribute('seed',SEEDS[i]);}
+requestAnimationFrame(tick);pick();})();</script>
+<aside class="proof-note" id="proof-note" role="note" aria-label="Preview note"><span><b>Preview note:</b> photos are placeholders. Final photos will replace them.</span><button type="button" aria-label="Hide preview note" onclick="this.parentNode.hidden=true">&times;</button></aside>
 </body>
 </html>
