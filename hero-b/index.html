@@ -843,18 +843,7 @@ function loop(t){
   render(current);
   requestAnimationFrame(loop);
 }
-/* speed cap, part 2: a hard flick down could scroll the whole page past the hero before the animation caught up.
-   So if the page goes past the end of the hero while the animation is still playing, hold it there until it finishes.
-   (Skipped for menu/anchor links and reduced motion.) */
-let navJump=-1e9;
-document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('a[href^="#"]')) navJump=performance.now(); },true);
-const HOLD_STILL=matchMedia('(prefers-reduced-motion:reduce)');
-function holdAtEnd(){
-  if(HOLD_STILL.matches || performance.now()-navJump<3000 || current>=0.97) return;
-  const r=hero.getBoundingClientRect(), max=hero.offsetHeight-innerHeight;
-  if(-r.top>max+1) scrollTo({top:scrollY+r.top+max, behavior:'instant'});
-}
-addEventListener('scroll',()=>{ holdAtEnd(); readScroll(); },{passive:true});
+addEventListener('scroll',readScroll,{passive:true});
 addEventListener('resize',()=>{measure();readScroll();render(current)});
 document.body.appendChild(cue); buildCity(); measure(); readScroll(); current=target; render(current);
 document.fonts&&document.fonts.ready.then(()=>{measure();render(current)});
