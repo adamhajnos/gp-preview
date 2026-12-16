@@ -632,7 +632,18 @@ const SCENE_ITEMS = [   // Version B: alternate Gerrys pop out either side (b/w,
   {n:'gerry-flex',x:.645,y:.50,s:.72,r:.1},
 ];
 const CBD=new Image(); CBD.src='stickers/center-border.webp';
-const STK={}; SCENE_ITEMS.forEach(it=>{ if(!STK[it.n]){ const im=new Image(); im.src='stickers/'+it.n+'.webp'; STK[it.n]=im; } });
+/* side Gerrys are built like centre Gerry: a photo cut-out (stickers/NAME-photo.webp) centred on a solid lime border
+   (stickers/NAME-border.webp, same scale, equal padding on every side). Once both load they are stacked into one canvas,
+   cropped to the border's edges, so the drawing code below treats each one as a single sticker (shadow included). */
+const STK={}; SCENE_ITEMS.forEach(it=>{ if(STK[it.n]!==undefined) return; STK[it.n]=null;
+  const ph=new Image(), bd=new Image(); let n=0;
+  const done=()=>{ if(++n<2) return; const W=bd.naturalWidth, H=bd.naturalHeight, cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+    const x=cv.getContext('2d'); x.drawImage(bd,0,0); x.drawImage(ph,(W-ph.naturalWidth)/2,(H-ph.naturalHeight)/2);
+    const a=x.getImageData(0,0,W,H).data; let l=W,t=H,r=0,b=0;
+    for(let yy=0;yy<H;yy++) for(let xx=0;xx<W;xx++) if(a[(yy*W+xx)*4+3]>16){ if(xx<l)l=xx; if(xx>r)r=xx; if(yy<t)t=yy; if(yy>b)b=yy; }
+    const out=document.createElement('canvas'); out.width=r-l+1; out.height=b-t+1; out.getContext('2d').drawImage(cv,-l,-t);
+    out.naturalWidth=out.width; out.naturalHeight=out.height; out.complete=true; STK[it.n]=out; };
+  ph.onload=bd.onload=done; ph.src='stickers/'+it.n+'-photo.webp'; bd.src='stickers/'+it.n+'-border.webp'; });
 const _r=(()=>{let a=7; return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};})();
 const BURST_R = Array.from({length:13},()=>.36+.30*_r());                    // (legacy) spike lengths
 /* irregular comic bursts: uneven spike angles + lengths, a few long thin spikes, short stubby ones in between (fixed seed so it never jumps) */
@@ -730,7 +741,7 @@ function drawScene(p, pr){
     const u=1-Math.pow(1-t,3), thu=th*u, x=W/2+Math.sin(thu)*R, yb=base+R*(1-Math.cos(thu))-lift*u, h=h1*OS, w=h*ar;   // like a hand of cards: full size, slides out from behind him and tilts from the bottom
     const k=sdc;   // always in front of the name
     k.save(); k.shadowColor='rgba(20,20,20,.45)'; k.shadowBlur=Math.max(8,h*.02); k.shadowOffsetX=h*.009; k.shadowOffsetY=h*.013;   // paper cut-out shadow
-    k.translate(x,yb); k.rotate(thu); if(it.out) k.scale(-1,1);   // the outer pair is mirrored so they face in toward the centre Gerry
+    k.translate(x,yb); k.rotate(thu); /* not mirrored: the new photos have shirt text (Dec 16) */
     k.drawImage(im,-w/2,-h,w,h); k.restore();
   });
   sdc.restore();
@@ -743,7 +754,7 @@ function drawScene(p, pr){
   if(o>0){ const tw=tinted('#B8F13B'), tb=tinted('#141414'), tl=tinted('#B8F13B'); const R=5.5*o, SX=10*o, SY=12*o;
     if(tw&&tb&&tl){ rc.save(); rc.beginPath(); rc.rect(pr.l,pr.t,pr.w,pr.h); rc.clip();
       if(sg<1){ rc.globalAlpha=1-sg;
-                if(CBD.complete&&CBD.naturalWidth){ const kx=fw/650, ky=fh/1140; rc.globalAlpha=1; const ps=lerp(.9,1,outBack(o)), pcx=fx+fw/2, pcy=fy+fh/2; rc.translate(pcx,pcy); rc.scale(ps,ps); rc.translate(-pcx,-pcy); rc.shadowColor='rgba(20,20,20,.45)'; rc.shadowBlur=Math.max(8,fh*.018); rc.shadowOffsetX=fh*.008; rc.shadowOffsetY=fh*.012; rc.drawImage(CBD,fx-84*kx,fy-84*ky,818*kx,1308*ky); } }   // jagged lime cut-out with a paper shadow, same style as the side Gerrys
+                if(CBD.complete&&CBD.naturalWidth&&$('figure').naturalWidth){ const FG=$('figure'), kx=fw/(FG.naturalWidth||1), ky=fh/(FG.naturalHeight||1), bx=(CBD.naturalWidth-FG.naturalWidth)/2, by=(CBD.naturalHeight-FG.naturalHeight)/2; /* border image = photo size + equal padding, so it centres on the photo */ rc.globalAlpha=1; const ps=lerp(.9,1,outBack(o)), pcx=fx+fw/2, pcy=fy+fh/2; rc.translate(pcx,pcy); rc.scale(ps,ps); rc.translate(-pcx,-pcy); rc.shadowColor='rgba(20,20,20,.45)'; rc.shadowBlur=Math.max(8,fh*.018); rc.shadowOffsetX=fh*.008; rc.shadowOffsetY=fh*.012; rc.drawImage(CBD,fx-bx*kx,fy-by*ky,CBD.naturalWidth*kx,CBD.naturalHeight*ky); } }   // jagged lime cut-out with a paper shadow, same style as the side Gerrys
       if(sg>0){ rc.globalAlpha=sg; const RL=R+sg*Math.max(14,fh*.022), ox=-fh*.006*sg, oy=-fh*.008*sg;   // thick lime outline, nudged up-left like a cut-out
         for(let k=0;k<24;k++){ const t=k/24*Math.PI*2; rc.drawImage(tl,fx+ox+Math.cos(t)*RL,fy+oy+Math.sin(t)*RL,fw,fh); } }
       rc.globalAlpha=1; rc.restore(); } }
@@ -853,7 +864,8 @@ function render(p){
   // clip-path insets are relative to the element's own box, so convert the panel rect into that space
   { const ew=hero.clientWidth*BOX.w, el=(pinW-ew)/2, et=vh*(BOX.top+BOX.h+SHOWS_GAP), eh=vh*SHOWS_H();
     const pt=cy-ph/2, pb=cy+ph/2, pl=(pinW-pw)/2, pr=pl+pw;
-    showsG.style.clipPath=`inset(${Math.max(0,pt-et)}px ${Math.max(0,(el+ew)-pr)}px ${Math.max(0,(et+eh)-pb)}px ${Math.max(0,pl-el)}px)`; }
+    const reach=clamp((pb-et)/12);   // as soon as the panel reaches the shows box, the whole box switches to the black version (a 12px cross-fade)
+       showsG.style.clipPath=`inset(${Math.max(0,pt-et)}px ${Math.max(0,(el+ew)-pr)}px 0px ${Math.max(0,pl-el)}px)`; showsG.style.opacity=reach.toFixed(3); }   // never a half-black box (the old bottom wipe left the 3rd show half on cream during slow scrolls)
   { const pbot=cy+ph/2, tearTop=vh-TEARPX;   // desktop: purple stops at the torn edge; the strip fades in once the black panel reaches past it
     document.querySelector('.pin').style.setProperty('--tearo', TEARPX? clamp((pbot-tearTop-46)/24) : 0);
     const hh=TEARPX? Math.min(ph, tearTop+30-(cy-ph/2)) : ph;
