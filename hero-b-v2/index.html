@@ -320,6 +320,9 @@ html:not(.tear) .chapters>*{position:relative;z-index:1}
 /* Follow tiles: hover/focus/tap fill lilac with ink icon + text (the dark tile fill was overriding the hover fill, leaving ink on ink) */
 .slab.fo .soc2 a:hover,.slab.fo .soc2 a:focus-visible,.slab.fo .soc2 a:active{background:#C9A8FF;color:var(--ink)}
 .slab.fo .soc2 a:focus-visible{outline:3px solid #C9A8FF;outline-offset:3px}
+/* Shows, closed: on hover the list shows two full shows and the top of a third, fading out, to hint there are more (height set by shPeek() in the script) */
+.slab.pv.sh:not(.open):not(.tight):hover,.slab.pv.sh:not(.open):not(.tight):focus-visible{height:var(--sh-peek,clamp(280px,40vh,400px))}
+.slab.sh:not(.open) .pvbody{bottom:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - var(--sh-fade,70px)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--sh-fade,70px)),transparent)}
 /* Shows open with too little room beside the photo: hide him */
 .slab.sh.tight.open img{visibility:hidden}
 .slab.sh.tight:not(.open) .pvbody{visibility:hidden!important}
@@ -657,6 +660,30 @@ const boilH=n=>{ const v=Math.sin(n*12.9898)*43758.5453; return v-Math.floor(v);
 function pathBurstBoil(c,pts,cx,cy,R,k){ const f=boilF(); if(f<0) return pathBurst(c,pts,cx,cy,R); const amp=R*.022;
   c.beginPath(); pts.forEach(([a,l],i)=>{ const jr=(boilH(k*97+i*7.3+f*31.1)-.5)*2*amp, ja=(boilH(k*53+i*3.1+f*17.7)-.5)*.035;
     const x=cx+Math.cos(a+ja)*(l*R+jr), y=cy+Math.sin(a+ja)*(l*R+jr); i?c.lineTo(x,y):c.moveTo(x,y); }); c.closePath(); }
+/* paper texture on the flat shapes (lavender bursts + lime dots): the shapes are drawn on their own layer, then the
+   purple background's light/dark grain is laid over them, lined up with the background so it reads as the same paper */
+const SHAPE_TEX = 1;   // EDIT ME: how strongly the paper texture shows on the bursts and dots (0 = flat colour, 1 = same as the background)
+const SHP=document.createElement('canvas'), shpc=SHP.getContext('2d'); let TEXD=null, TEXL=null;
+function shapeTex(){   // splits the background photo into a "darker than average" layer and a "lighter than average" layer (built once)
+  if(TEXD||!(BGTEX.complete&&BGTEX.naturalWidth)) return;
+  const w=BGTEX.naturalWidth, h=BGTEX.naturalHeight, src=document.createElement('canvas'); src.width=w; src.height=h;
+  const sx=src.getContext('2d'); sx.drawImage(BGTEX,0,0); const d=sx.getImageData(0,0,w,h).data, n=w*h;
+  let m=0; for(let i=0;i<d.length;i+=4) m+=.299*d[i]+.587*d[i+1]+.114*d[i+2]; m/=n;
+  const mk=()=>{ const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const x=cv.getContext('2d'); return [cv,x,x.createImageData(w,h)]; };
+  const [cd,xd,id]=mk(), [cl,xl,il]=mk();
+  for(let i=0;i<d.length;i+=4){ const L=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+    if(L<m){ id.data[i+3]=Math.min(255,(m-L)/m*255); }   // black, as dark as the paper is darker than average
+    else { il.data[i]=il.data[i+1]=il.data[i+2]=255; il.data[i+3]=Math.min(255,(L-m)/(255-m)*255); } }   // white, as light as it is lighter
+  xd.putImageData(id,0,0); xl.putImageData(il,0,0); TEXD=cd; TEXL=cl;
+}
+function shapeLayer(){ if(SHP.width!==cityCv.width||SHP.height!==cityCv.height){ SHP.width=cityCv.width; SHP.height=cityCv.height; }
+  const dpr=cityCv.width/Math.max(1,cityW); shpc.setTransform(1,0,0,1,0,0); shpc.globalCompositeOperation='source-over'; shpc.globalAlpha=1; shpc.clearRect(0,0,SHP.width,SHP.height); shpc.setTransform(dpr,0,0,dpr,0,0); return shpc; }
+function shapeFlush(c,cr){
+  shapeTex();
+  if(TEXD&&SHAPE_TEX>0){ const VW=document.documentElement.clientWidth, VH=innerHeight, k=Math.max(VW/BGTEX.naturalWidth,VH/BGTEX.naturalHeight), iw=BGTEX.naturalWidth*k, ih=BGTEX.naturalHeight*k, X=(VW-iw)/2-cr.left, Y=(VH-ih)/2;   // same mapping as the background
+    shpc.globalCompositeOperation='source-atop'; shpc.globalAlpha=SHAPE_TEX; shpc.drawImage(TEXD,X,Y,iw,ih); shpc.drawImage(TEXL,X,Y,iw,ih); shpc.globalAlpha=1; shpc.globalCompositeOperation='source-over'; }
+  c.save(); c.setTransform(1,0,0,1,0,0); c.drawImage(SHP,0,0); c.restore();
+}
 function drawScene(p, pr){
   const c=cctx, W=cityW, H=cityH;
   const cr=cityCv.getBoundingClientRect(), fr=$('figure').getBoundingClientRect();
@@ -671,14 +698,16 @@ function drawScene(p, pr){
     if(BGTEX.complete&&BGTEX.naturalWidth){ const VW=document.documentElement.clientWidth, VH=innerHeight, k=Math.max(VW/BGTEX.naturalWidth,VH/BGTEX.naturalHeight); const iw=BGTEX.naturalWidth*k, ih=BGTEX.naturalHeight*k; c.drawImage(BGTEX,(VW-iw)/2-cr.left,(VH-ih)/2,iw,ih); }   // same mapping as the fixed layer, so the margins match exactly
     c.globalAlpha=1; }
   // lavender bursts behind him
+  const sl=shapeLayer();
   const bt=clamp((p-SCENE.burst[0])/(SCENE.burst[1]-SCENE.burst[0]));
   if(bt>0){ const base=COMP_W? COMP_W*.46 : Math.min(W*.42,H*.62);
     for(let j=BURSTS.length-1;j>=0;j--){ const B=BURSTS[j], t=clamp((bt-B.d)/(1-B.d)); if(t<=0) continue;
       const g=outBack(t), R=base*B.s*Math.max(.02,g), cx=W/2+B.dx*W, cy=fy+fh*.42+B.dy*H, sh=Math.max(3,R*.018);
-      c.fillStyle='#B7A3FF'; pathBurstBoil(c,B.pts,cx,cy,R,j+1); c.fill(); } }
+      sl.fillStyle='#B7A3FF'; pathBurstBoil(sl,B.pts,cx,cy,R,j+1); sl.fill(); } }
   // lime splatter: loose dots scattered around the outside of the fan (behind the photos, never on them)
-  { const stt=clamp((p-SCENE.pop[0]+.01)/(SCENE.dur*1.6)); if(stt>0){ const gg=outBack(stt); c.fillStyle='#B8F13B';
-    SPLAT.forEach(([x,y,r,d])=>{ const q=clamp((stt-d)/(1-d)); if(q<=0) return; const R=Math.max(.5,r*W*outBack(q)), f=boilF(), si=x*131+y*71, jx=f<0?0:(boilH(si+f*7.7)-.5)*Math.max(1.2,R*.22), jy=f<0?0:(boilH(si*1.3+f*5.3)-.5)*Math.max(1.2,R*.22); c.beginPath(); c.ellipse(x*W+jx,y*H+jy,R*(f<0?1:.94+.12*boilH(si+f)),R*(f<0?1:.94+.12*boilH(si*2+f)),0,0,7); c.fill(); }); } }
+  { const stt=clamp((p-SCENE.pop[0]+.01)/(SCENE.dur*1.6)); if(stt>0){ const gg=outBack(stt); sl.fillStyle='#B8F13B';
+    SPLAT.forEach(([x,y,r,d])=>{ const q=clamp((stt-d)/(1-d)); if(q<=0) return; const R=Math.max(.5,r*W*outBack(q)), f=boilF(), si=x*131+y*71, jx=f<0?0:(boilH(si+f*7.7)-.5)*Math.max(1.2,R*.22), jy=f<0?0:(boilH(si*1.3+f*5.3)-.5)*Math.max(1.2,R*.22); sl.beginPath(); sl.ellipse(x*W+jx,y*H+jy,R*(f<0?1:.94+.12*boilH(si+f)),R*(f<0?1:.94+.12*boilH(si*2+f)),0,0,7); sl.fill(); }); } }
+  shapeFlush(c,cr);
   // sticker objects pop out from behind him (on phones they draw on a layer above the name)
   const sdc=$('sides').getContext('2d'); sdc.clearRect(0,0,W,H); sdc.save(); sdc.beginPath(); sdc.rect(pr.l,pr.t,pr.w,pr.h); sdc.clip();
   SCENE_ITEMS.forEach((it,i)=>{
@@ -889,7 +918,12 @@ function clearGerry(){ document.querySelectorAll('.slab.expand').forEach(el=>{
   } else if(sp){ sp.remove(); }
   if(!isOpen) return;
   el.style.height=Math.max(300, ph.offsetTop+pv.offsetTop+pv.scrollHeight+34)+'px'; }); }
-clearGerry(); addEventListener('resize',clearGerry); document.querySelectorAll('.slab img').forEach(i=>i.addEventListener('load',clearGerry));
+clearGerry(); addEventListener('resize',clearGerry);
+function shPeek(){ const el=document.getElementById('all-shows'); if(!el) return; const ph=el.querySelector('.ph'), rows=el.querySelectorAll('.sl li');
+  if(innerWidth<=640||rows.length<3){ el.style.removeProperty('--sh-peek'); return; }
+  const r3=rows[2], top=r3.getBoundingClientRect().top-ph.getBoundingClientRect().top, rh=r3.offsetHeight, chrome=el.offsetHeight-(ph.offsetTop+ph.offsetHeight);   // where the 3rd show starts inside the panel
+  el.style.setProperty('--sh-peek', Math.round(ph.offsetTop+top+rh*.6+chrome)+'px'); el.style.setProperty('--sh-fade', Math.round(rh*.85)+'px'); }   // show 60% of the 3rd show, fading out over most of it
+shPeek(); addEventListener('resize',shPeek); document.fonts&&document.fonts.ready.then(shPeek); document.querySelectorAll('.slab img').forEach(i=>i.addEventListener('load',clearGerry));
 
 
 // pin the footer: a spacer under the panels holds exactly the room any open/hovered panel could take, and shrinks as one grows
