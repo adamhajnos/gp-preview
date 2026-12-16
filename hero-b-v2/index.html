@@ -404,6 +404,7 @@ const PORTRAIT_X = 0;   // nudge left (fraction of page width) so the head sits 
 const PORTRAIT_DROP = 0.14;   // push the figure down past the box bottom (fraction of viewport height) so it gets cropped
 const PORTRAIT_END = { rotate: 0, scale: 1, y: 0, x: 0 };   // degrees, multiplier, fraction of viewport height
 const SMOOTH = 0.12;                                         // 0 = frozen, 1 = no easing (higher = snappier)
+const FASTEST_PLAY = 1.6;                                    // SPEED CAP: the whole hero animation can never play faster than this many seconds, however hard the wheel is flicked (higher = slower cap, lower = faster)
 
 /* ============ engine ============ */
 const $ = id => document.getElementById(id);
@@ -831,8 +832,13 @@ function render(p){
     drawCity(p,{l:(pinW-pw)/2+FR,t:cy-ph/2,w:pw,h:hh}); }
 
 }
-function loop(){
-  current+=(target-current)*SMOOTH;
+let lastT=0;
+function loop(t){
+  const dt=lastT? Math.min(0.1,(t-lastT)/1000) : 1/60; lastT=t;   // seconds since last frame (so 60Hz and 120Hz screens feel the same)
+  let step=(target-current)*(1-Math.pow(1-SMOOTH, dt*60));        // same easing as before at 60fps
+  const cap=dt/FASTEST_PLAY;                                       // speed cap: never move more than this per frame
+  step=Math.max(-cap, Math.min(cap, step));
+  current+=step;
   if(Math.abs(target-current)<0.0002) current=target;
   render(current);
   requestAnimationFrame(loop);
